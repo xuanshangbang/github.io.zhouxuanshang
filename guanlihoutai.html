@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务悬赏平台 - 管理后台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #374151;
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 240px;
+            background-color: #1e293b;
+            color: white;
+            padding: 1.5rem 0;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu-item {
+            margin-bottom: 0.25rem;
+        }
+        
+        .sidebar-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-menu-link:hover, .sidebar-menu-link.active {
+            background-color: #334155;
+            color: white;
+        }
+        
+        /* 主内容区样式 */
+        .main-content {
+            flex: 1;
+            margin-left: 240px;
+            padding: 1.5rem;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        /* 数据统计样式 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 1.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .stat-change {
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+        }
+        
+        .text-green {
+            color: #10b981;
+        }
+        
+        .text-red {
+            color: #ef4444;
+        }
+        
+        /* 表格样式 */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+        
+        .btn-secondary {
+            background-color: #94a3b8;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #64748b;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+        }
+        
+        /* 模态框样式 */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 0.75rem;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+        }
+        
+        .modal-backdrop.show .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+        
+        /* 搜索栏样式 */
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        /* 分页样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .page-item {
+            list-style: none;
+        }
+        
+        .page-link {
+            display: block;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            color: #3b82f6;
+        }
+        
+        .page-link.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        
+        /* 状态标签样式 */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .badge-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge-danger {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+        
+        .badge-primary {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        /* 标签页样式 */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            color: #64748b;
+        }
+        
+        .tab.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* 响应式样式 */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+                transition: width 0.3s;
+            }
+            
+            .sidebar.show {
+                width: 240px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 隐藏元素 */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <i class="fa fa-tasks"></i>
+                <span>管理后台</span>
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-menu-item">
+                <a href="#dashboard" class="sidebar-menu-link active" data-page="dashboard">
+                    <i class="fa fa-dashboard"></i>
+                    <span>控制台</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="#users" class="sidebar-menu-link" data-page="users">
+                    <i class="fa fa-users"></i>
+                    <span>用户管理</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="#tasks" class="sidebar-menu-link" data-page="tasks">
+                    <i class="fa fa-list"></i>
+                    <span>任务管理</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="#transactions" class="sidebar-menu-link" data-page="transactions">
+                    <i class="fa fa-exchange"></i>
+                    <span>交易管理</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="#settings" class="sidebar-menu-link" data-page="settings">
+                    <i class="fa fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="index.html" class="sidebar-menu-link">
+                    <i class="fa fa-home"></i>
+                    <span>返回前台</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="#" class="sidebar-menu-link" id="logout-btn">
+                    <i class="fa fa-sign-out"></i>
+                    <span>退出登录</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <div class="header">
+            <button class="mobile-menu-btn">
+                <i class="fa fa-bars"></i>
+            </button>
+            <h1 class="page-title">控制台</h1>
+            <div class="user-info">
+                <span id="admin-username">管理员</span>
+                <i class="fa fa-user-circle-o"></i>
+            </div>
+        </div>
+        
+        <!-- 控制台页面 -->
+        <div id="dashboard-page" class="page-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">总用户数</div>
+                    <div class="stat-value" id="total-users">0</div>
+                    <div class="stat-change text-green">
+                        <i class="fa fa-arrow-up"></i> 12% 较上月
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">总任务数</div>
+                    <div class="stat-value" id="total-tasks">0</div>
+                    <div class="stat-change text-green">
+                        <i class="fa fa-arrow-up"></i> 8% 较上月
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">已完成任务</div>
+                    <div class="stat-value" id="completed-tasks">0</div>
+                    <div class="stat-change text-green">
+                        <i class="fa fa-arrow-up"></i> 5% 较上月
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">总交易额</div>
+                    <div class="stat-value" id="total-transactions">0</div>
+                    <div class="stat-change text-green">
+                        <i class="fa fa-arrow-up"></i> 15% 较上月
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">最近注册用户</h2>
+                </div>
+                <div class="table-container">
+                    <table id="recent-users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>用户名</th>
+                                <th>手机号</th>
+                                <th>注册时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 最近用户数据将通过JS动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">最近发布任务</h2>
+                </div>
+                <div class="table-container">
+                    <table id="recent-tasks-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>标题</th>
+                                <th>发布者</th>
+                                <th>类型</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>发布时间</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 最近任务数据将通过JS动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 用户管理页面 -->
+        <div id="users-page" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">用户管理</h2>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="user-search" placeholder="搜索用户名或手机号">
+                        <button class="btn btn-primary" id="search-users">搜索</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>用户名</th>
+                                <th>手机号</th>
+                                <th>注册时间</th>
+                                <th>账户余额</th>
+                                <th>会员等级</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 用户数据将通过JS动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <li class="page-item"><a href="#" class="page-link">上一页</a></li>
+                    <li class="page-item"><a href="#" class="page-link active">1</a></li>
+                    <li class="page-item"><a href="#" class="page-link">2</a></li>
+                    <li class="page-item"><a href="#" class="page-link">3</a></li>
+                    <li class="page-item"><a href="#" class="page-link">下一页</a></li>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 任务管理页面 -->
+        <div id="tasks-page" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">任务管理</h2>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="task-search" placeholder="搜索任务标题">
+                        <select class="form-control" id="task-type-filter" style="width: auto;">
+                            <option value="all">所有类型</option>
+                            <option value="programming">编程开发</option>
+                            <option value="design">设计创意</option>
+                            <option value="writing">文案写作</option>
+                            <option value="data">数据收集</option>
+                            <option value="research">调研分析</option>
+                            <option value="other">其他类型</option>
+                        </select>
+                        <button class="btn btn-primary" id="search-tasks">搜索</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="tasks-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>标题</th>
+                                <th>发布者</th>
+                                <th>类型</th>
+                                <th>难度</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>发布时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 任务数据将通过JS动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <li class="page-item"><a href="#" class="page-link">上一页</a></li>
+                    <li class="page-item"><a href="#" class="page-link active">1</a></li>
+                    <li class="page-item"><a href="#" class="page-link">2</a></li>
+                    <li class="page-item"><a href="#" class="page-link">3</a></li>
+                    <li class="page-item"><a href="#" class="page-link">下一页</a></li>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 交易管理页面 -->
+        <div id="transactions-page" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">交易管理</h2>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" id="transaction-search" placeholder="搜索用户名">
+                        <select class="form-control" id="transaction-type-filter" style="width: auto;">
+                            <option value="all">所有类型</option>
+                            <option value="recharge">充值</option>
+                            <option value="withdraw">提现</option>
+                            <option value="publish_task">发布任务</option>
+                            <option value="complete_task">完成任务</option>
+                            <option value="invite_reward">邀请奖励</option>
+                        </select>
+                        <button class="btn btn-primary" id="search-transactions">搜索</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>用户</th>
+                                <th>类型</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>时间</th>
+                                <th>描述</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 交易数据将通过JS动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <li class="page-item"><a href="#" class="page-link">上一页</a></li>
+                    <li class="page-item"><a href="#" class="page-link active">1</a></li>
+                    <li class="page-item"><a href="#" class="page-link">2</a></li>
+                    <li class="page-item"><a href="#" class="page-link">3</a></li>
+                    <li class="page-item"><a href="#" class="page-link">下一页</a></li>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 系统设置页面 -->
+        <div id="settings-page" class="page-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">系统设置</h2>
+                </div>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label class="form-label" for="service-fee">基础服务费率 (%)</label>
+                        <input type="number" class="form-control" id="service-fee" min="0" max="100" step="0.1" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="withdraw-fee">提现费率 (%)</label>
+                        <input type="number" class="form-control" id="withdraw-fee" min="0" max="100" step="0.1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="min-recharge">最低充值金额 (元)</label>
+                        <input type="number" class="form-control" id="min-recharge" min="1" step="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="min-withdraw">最低提现金额 (元)</label>
+                        <input type="number" class="form-control" id="min-withdraw" min="1" step="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="invite-reward">邀请注册奖励 (元)</label>
+                        <input type="number" class="form-control" id="invite-reward" min="0" step="0.1" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="invite-percentage">邀请提成比例 (%)</label>
+                        <input type="number" class="form-control" id="invite-percentage" min="0" max="100" step="0.1" value="5">
+                    </div>
+                    <button type="submit" class="btn btn-primary">保存设置</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">会员等级设置</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>等级</th>
+                                <th>所需积分</th>
+                                <th>服务费率</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>普通会员</td>
+                                <td>0</td>
+                                <td><input type="number" class="form-control" value="5" min="0" max="100" step="0.1" style="width: 80px;"></td>
+                                <td><button class="btn btn-sm btn-primary">保存</button></td>
+                            </tr>
+                            <tr>
+                                <td>白银会员</td>
+                                <td>1000</td>
+                                <td><input type="number" class="form-control" value="4" min="0" max="100" step="0.1" style="width: 80px;"></td>
+                                <td><button class="btn btn-sm btn-primary">保存</button></td>
+                            </tr>
+                            <tr>
+                                <td>黄金会员</td>
+                                <td>5000</td>
+                                <td><input type="number" class="form-control" value="3" min="0" max="100" step="0.1" style="width: 80px;"></td>
+                                <td><button class="btn btn-sm btn-primary">保存</button></td>
+                            </tr>
+                            <tr>
+                                <td>钻石会员</td>
+                                <td>10000</td>
+                                <td><input type="number" class="form-control" value="2" min="0" max="100" step="0.1" style="width: 80px;"></td>
+                                <td><button class="btn btn-sm btn-primary">保存</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 用户详情模态框 -->
+    <div class="modal-backdrop" id="user-detail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">用户详情</h3>
+                <button class="modal-close" id="close-user-detail">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">用户ID</label>
+                    <input type="text" class="form-control" id="user-detail-id" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">用户名</label>
+                    <input type="text" class="form-control" id="user-detail-username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">手机号</label>
+                    <input type="text" class="form-control" id="user-detail-phone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">注册时间</label>
+                    <input type="text" class="form-control" id="user-detail-regtime" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">账户余额</label>
+                    <input type="text" class="form-control" id="user-detail-balance" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">积分</label>
+                    <input type="number" class="form-control" id="user-detail-points">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">会员等级</label>
+                    <select class="form-control" id="user-detail-vip">
+                        <option value="normal">普通会员</option>
+                        <option value="silver">白银会员</option>
+                        <option value="gold">黄金会员</option>
+                        <option value="diamond">钻石会员</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">状态</label>
+                    <select class="form-control" id="user-detail-status">
+                        <option value="active">正常</option>
+                        <option value="inactive">未激活</option>
+                        <option value="banned">封禁</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-user-detail">取消</button>
+                <button class="btn btn-primary" id="save-user-detail">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 任务详情模态框 -->
+    <div class="modal-backdrop" id="task-detail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">任务详情</h3>
+                <button class="modal-close" id="close-task-detail">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">任务ID</label>
+                    <input type="text" class="form-control" id="task-detail-id" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务标题</label>
+                    <input type="text" class="form-control" id="task-detail-title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">发布者</label>
+                    <input type="text" class="form-control" id="task-detail-publisher" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务类型</label>
+                    <select class="form-control" id="task-detail-type">
+                        <option value="programming">编程开发</option>
+                        <option value="design">设计创意</option>
+                        <option value="writing">文案写作</option>
+                        <option value="data">数据收集</option>
+                        <option value="research">调研分析</option>
+                        <option value="other">其他类型</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务难度</label>
+                    <select class="form-control" id="task-detail-difficulty">
+                        <option value="easy">简单</option>
+                        <option value="medium">中等</option>
+                        <option value="hard">困难</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">悬赏金额</label>
+                    <input type="number" class="form-control" id="task-detail-reward">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">截止时间</label>
+                    <input type="number" class="form-control" id="task-detail-deadline" placeholder="天">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">标签</label>
+                    <input type="text" class="form-control" id="task-detail-tags" placeholder="用逗号分隔">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务描述</label>
+                    <textarea class="form-control" id="task-detail-description" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">状态</label>
+                    <select class="form-control" id="task-detail-status">
+                        <option value="pending">待审核</option>
+                        <option value="published">已发布</option>
+                        <option value="in_progress">进行中</option>
+                        <option value="completed">已完成</option>
+                        <option value="cancelled">已取消</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-task-detail">取消</button>
+                <button class="btn btn-primary" id="save-task-detail">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 确认操作模态框 -->
+    <div class="modal-backdrop" id="confirm-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">确认操作</h3>
+                <button class="modal-close" id="close-confirm">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">您确定要执行此操作吗？</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-confirm">取消</button>
+                <button class="btn btn-danger" id="confirm-action">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 工具函数
+        const utils = {
+            // 格式化日期时间
+            formatDateTime: (timestamp) => {
+                const date = new Date(timestamp);
+                return date.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            },
+            
+            // 格式化金额
+            formatMoney: (amount) => {
+                return parseFloat(amount).toFixed(2);
+            },
+            
+            // 获取本地存储数据
+            getStorage: (key) => {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : [];
+            },
+            
+            // 保存数据到本地存储
+            setStorage: (key, data) => {
+                localStorage.setItem(key, JSON.stringify(data));
+            },
+            
+            // 获取任务类型中文名称
+            getTaskTypeText: (type) => {
+                const types = {
+                    'programming': '编程开发',
+                    'design': '设计创意',
+                    'writing': '文案写作',
+                    'data': '数据收集',
+                    'research': '调研分析',
+                    'other': '其他类型'
+                };
+                return types[type] || type;
+            },
+            
+            // 获取任务难度中文名称
+            getDifficultyText: (difficulty) => {
+                const difficulties = {
+                    'easy': '简单',
+                    'medium': '中等',
+                    'hard': '困难'
+                };
+                return difficulties[difficulty] || difficulty;
+            },
+            
+            // 获取任务状态中文名称和标签样式
+            getStatusInfo: (status) => {
+                const statusMap = {
+                    'pending': { text: '待审核', class: 'badge-warning' },
+                    'published': { text: '已发布', class: 'badge-primary' },
+                    'in_progress': { text: '进行中', class: 'badge-primary' },
+                    'completed': { text: '已完成', class: 'badge-success' },
+                    'cancelled': { text: '已取消', class: 'badge-danger' },
+                    'active': { text: '正常', class: 'badge-success' },
+                    'inactive': { text: '未激活', class: 'badge-warning' },
+                    'banned': { text: '封禁', class: 'badge-danger' },
+                    'success': { text: '成功', class: 'badge-success' },
+                    'pending': { text: '处理中', class: 'badge-warning' },
+                    'failed': { text: '失败', class: 'badge-danger' }
+                };
+                return statusMap[status] || { text: status, class: 'badge-secondary' };
+            },
+            
+            // 获取会员等级中文名称
+            getVipLevelText: (level) => {
+                const levels = {
+                    'normal': '普通会员',
+                    'silver': '白银会员',
+                    'gold': '黄金会员',
+                    'diamond': '钻石会员'
+                };
+                return levels[level] || '普通会员';
+            },
+            
+            // 获取交易类型中文名称
+            getTransactionTypeText: (type) => {
+                const types = {
+                    'recharge': '充值',
+                    'withdraw': '提现',
+                    'publish_task': '发布任务',
+                    'complete_task': '完成任务',
+                    'invite_reward': '邀请奖励'
+                };
+                return types[type] || type;
+            }
+        };
+
+        // 数据管理
+        const dataManager = {
+            // 获取所有用户
+            getUsers: () => {
+                return utils.getStorage('users') || [];
+            },
+            
+            // 获取所有任务
+            getTasks: () => {
+                return utils.getStorage('tasks') || [];
+            },
+            
+            // 获取所有交易记录
+            getTransactions: () => {
+                return utils.getStorage('transactions') || [];
+            },
+            
+            // 获取系统设置
+            getSettings: () => {
+                const defaultSettings = {
+                    serviceFee: 5,
+                    withdrawFee: 1,
+                    minRecharge: 10,
+                    minWithdraw: 10,
+                    inviteReward: 5,
+                    invitePercentage: 5
+                };
+                return utils.getStorage('settings') || defaultSettings;
+            },
+            
+            // 保存系统设置
+            saveSettings: (settings) => {
+                utils.setStorage('settings', settings);
+            },
+            
+            // 更新用户信息
+            updateUser: (userId, userData) => {
+                const users = dataManager.getUsers();
+                const index = users.findIndex(user => user.id === userId);
+                if (index !== -1) {
+                    users[index] = { ...users[index], ...userData };
+                    utils.setStorage('users', users);
+                    return true;
+                }
+                return false;
+            },
+            
+            // 更新任务信息
+            updateTask: (taskId, taskData) => {
+                const tasks = dataManager.getTasks();
+                const index = tasks.findIndex(task => task.id === taskId);
+                if (index !== -1) {
+                    tasks[index] = { ...tasks[index], ...taskData };
+                    utils.setStorage('tasks', tasks);
+                    return true;
+                }
+                return false;
+            },
+            
+            // 删除用户
+            deleteUser: (userId) => {
+                let users = dataManager.getUsers();
+                users = users.filter(user => user.id !== userId);
+                utils.setStorage('users', users);
+                return true;
+            },
+            
+            // 删除任务
+            deleteTask: (taskId) => {
+                let tasks = dataManager.getTasks();
+                tasks = tasks.filter(task => task.id !== taskId);
+                utils.setStorage('tasks', tasks);
+                return true;
+            }
+        };
+
+        // 页面渲染器
+        const renderer = {
+            // 渲染控制台统计数据
+            renderDashboardStats: () => {
+                const users = dataManager.getUsers();
+                const tasks = dataManager.getTasks();
+                const transactions = dataManager.getTransactions();
+                
+                // 计算统计数据
+                const totalUsers = users.length;
+                const totalTasks = tasks.length;
+                const completedTasks = tasks.filter(task => task.status === 'completed').length;
+                const totalTransactions = transactions.reduce((sum, t) => sum + parseFloat(t.amount), 0);
+                
+                // 更新统计数字
+                document.getElementById('total-users').textContent = totalUsers;
+                document.getElementById('total-tasks').textContent = totalTasks;
+                document.getElementById('completed-tasks').textContent = completedTasks;
+                document.getElementById('total-transactions').textContent = `¥${utils.formatMoney(totalTransactions)}`;
+                
+                // 渲染最近用户
+                renderer.renderRecentUsers();
+                
+                // 渲染最近任务
+                renderer.renderRecentTasks();
+            },
+            
+            // 渲染最近用户
+            renderRecentUsers: () => {
+                const users = dataManager.getUsers();
+                // 按注册时间排序，取最近5个
+                const recentUsers = [...users]
+                    .sort((a, b) => b.regTime - a.regTime)
+                    .slice(0, 5);
+                
+                const tableBody = document.querySelector('#recent-users-table tbody');
+                tableBody.innerHTML = '';
+                
+                if (recentUsers.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6" class="text-center">暂无用户数据</td></tr>';
+                    return;
+                }
+                
+                recentUsers.forEach(user => {
+                    const statusInfo = utils.getStatusInfo(user.status || 'active');
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${user.phone || '-'}</td>
+                        <td>${utils.formatDateTime(user.regTime)}</td>
+                        <td><span class="badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary view-user" data-id="${user.id}">查看</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // 添加查看用户事件监听
+                document.querySelectorAll('.view-user').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const userId = e.currentTarget.dataset.id;
+                        renderer.showUserDetail(userId);
+                    });
+                });
+            },
+            
+            // 渲染最近任务
+            renderRecentTasks: () => {
+                const tasks = dataManager.getTasks();
+                // 按发布时间排序，取最近5个
+                const recentTasks = [...tasks]
+                    .sort((a, b) => b.publishTime - a.publishTime)
+                    .slice(0, 5);
+                
+                const tableBody = document.querySelector('#recent-tasks-table tbody');
+                tableBody.innerHTML = '';
+                
+                if (recentTasks.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="7" class="text-center">暂无任务数据</td></tr>';
+                    return;
+                }
+                
+                // 获取用户映射表，用于快速查找用户名
+                const users = dataManager.getUsers();
+                const userMap = {};
+                users.forEach(user => {
+                    userMap[user.id] = user.username;
+                });
+                
+                recentTasks.forEach(task => {
+                    const statusInfo = utils.getStatusInfo(task.status || 'pending');
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${task.id}</td>
+                        <td>${task.title}</td>
+                        <td>${userMap[task.publisherId] || '-'}</td>
+                        <td>${utils.getTaskTypeText(task.type)}</td>
+                        <td>¥${utils.formatMoney(task.reward)}</td>
+                        <td><span class="badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                        <td>${utils.formatDateTime(task.publishTime)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            },
+            
+            // 渲染用户列表
+            renderUsers: () => {
+                const users = dataManager.getUsers();
+                const tableBody = document.querySelector('#users-table tbody');
+                tableBody.innerHTML = '';
+                
+                if (users.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="8" class="text-center">暂无用户数据</td></tr>';
+                    return;
+                }
+                
+                users.forEach(user => {
+                    const statusInfo = utils.getStatusInfo(user.status || 'active');
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${user.phone || '-'}</td>
+                        <td>${utils.formatDateTime(user.regTime)}</td>
+                        <td>¥${utils.formatMoney(user.balance || 0)}</td>
+                        <td>${utils.getVipLevelText(user.vipLevel || 'normal')}</td>
+                        <td><span class="badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary view-user" data-id="${user.id}">查看</button>
+                            <button class="btn btn-sm btn-danger delete-user" data-id="${user.id}">删除</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // 添加事件监听
+                document.querySelectorAll('.view-user').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const userId = e.currentTarget.dataset.id;
+                        renderer.showUserDetail(userId);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-user').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const userId = e.currentTarget.dataset.id;
+                        const user = users.find(u => u.id === userId);
+                        renderer.showConfirmModal(
+                            `您确定要删除用户"${user.username}"吗？此操作不可恢复。`,
+                            () => {
+                                dataManager.deleteUser(userId);
+                                renderer.renderUsers();
+                            }
+                        );
+                    });
+                });
+            },
+            
+            // 渲染任务列表
+            renderTasks: () => {
+                const tasks = dataManager.getTasks();
+                const tableBody = document.querySelector('#tasks-table tbody');
+                tableBody.innerHTML = '';
+                
+                if (tasks.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="9" class="text-center">暂无任务数据</td></tr>';
+                    return;
+                }
+                
+                // 获取用户映射表
+                const users = dataManager.getUsers();
+                const userMap = {};
+                users.forEach(user => {
+                    userMap[user.id] = user.username;
+                });
+                
+                tasks.forEach(task => {
+                    const statusInfo = utils.getStatusInfo(task.status || 'pending');
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${task.id}</td>
+                        <td>${task.title}</td>
+                        <td>${userMap[task.publisherId] || '-'}</td>
+                        <td>${utils.getTaskTypeText(task.type)}</td>
+                        <td>${utils.getDifficultyText(task.difficulty)}</td>
+                        <td>¥${utils.formatMoney(task.reward)}</td>
+                        <td><span class="badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                        <td>${utils.formatDateTime(task.publishTime)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary view-task" data-id="${task.id}">查看</button>
+                            <button class="btn btn-sm btn-danger delete-task" data-id="${task.id}">删除</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // 添加事件监听
+                document.querySelectorAll('.view-task').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const taskId = e.currentTarget.dataset.id;
+                        renderer.showTaskDetail(taskId);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-task').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const taskId = e.currentTarget.dataset.id;
+                        const task = tasks.find(t => t.id === taskId);
+                        renderer.showConfirmModal(
+                            `您确定要删除任务"${task.title}"吗？此操作不可恢复。`,
+                            () => {
+                                dataManager.deleteTask(taskId);
+                                renderer.renderTasks();
+                            }
+                        );
+                    });
+                });
+            },
+            
+            // 渲染交易列表
+            renderTransactions: () => {
+                const transactions = dataManager.getTransactions();
+                const tableBody = document.querySelector('#transactions-table tbody');
+                tableBody.innerHTML = '';
+                
+                if (transactions.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="8" class="text-center">暂无交易数据</td></tr>';
+                    return;
+                }
+                
+                // 获取用户映射表
+                const users = dataManager.getUsers();
+                const userMap = {};
+                users.forEach(user => {
+                    userMap[user.id] = user.username;
+                });
+                
+                // 按时间倒序排列
+                const sortedTransactions = [...transactions].sort((a, b) => b.time - a.time);
+                
+                sortedTransactions.forEach(transaction => {
+                    const statusInfo = utils.getStatusInfo(transaction.status || 'success');
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${transaction.id}</td>
+                        <td>${userMap[transaction.userId] || '-'}</td>
+                        <td>${utils.getTransactionTypeText(transaction.type)}</td>
+                        <td>¥${utils.formatMoney(transaction.amount)}</td>
+                        <td><span class="badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                        <td>${utils.formatDateTime(transaction.time)}</td>
+                        <td>${transaction.description || '-'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary view-transaction" data-id="${transaction.id}">详情</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            },
+            
+            // 渲染系统设置
+            renderSettings: () => {
+                const settings = dataManager.getSettings();
+                
+                document.getElementById('service-fee').value = settings.serviceFee;
+                document.getElementById('withdraw-fee').value = settings.withdrawFee;
+                document.getElementById('min-recharge').value = settings.minRecharge;
+                document.getElementById('min-withdraw').value = settings.minWithdraw;
+                document.getElementById('invite-reward').value = settings.inviteReward;
+                document.getElementById('invite-percentage').value = settings.invitePercentage;
+            },
+            
+            // 显示用户详情
+            showUserDetail: (userId) => {
+                const users = dataManager.getUsers();
+                const user = users.find(u => u.id === userId);
+                
+                if (!user) return;
+                
+                document.getElementById('user-detail-id').value = user.id;
+                document.getElementById('user-detail-username').value = user.username;
+                document.getElementById('user-detail-phone').value = user.phone || '';
+                document.getElementById('user-detail-regtime').value = utils.formatDateTime(user.regTime);
+                document.getElementById('user-detail-balance').value = `¥${utils.formatMoney(user.balance || 0)}`;
+                document.getElementById('user-detail-points').value = user.points || 0;
+                document.getElementById('user-detail-vip').value = user.vipLevel || 'normal';
+                document.getElementById('user-detail-status').value = user.status || 'active';
+                
+                // 保存当前用户ID
+                document.getElementById('save-user-detail').dataset.userId = userId;
+                
+                // 显示模态框
+                document.getElementById('user-detail-modal').classList.add('show');
+            },
+            
+            // 显示任务详情
+            showTaskDetail: (taskId) => {
+                const tasks = dataManager.getTasks();
+                const task = tasks.find(t => t.id === taskId);
+                
+                if (!task) return;
+                
+                // 获取发布者名称
+                const users = dataManager.getUsers();
+                const publisher = users.find(u => u.id === task.publisherId);
+                const publisherName = publisher ? publisher.username : '未知用户';
+                
+                document.getElementById('task-detail-id').value = task.id;
+                document.getElementById('task-detail-title').value = task.title;
+                document.getElementById('task-detail-publisher').value = publisherName;
+                document.getElementById('task-detail-type').value = task.type;
+                document.getElementById('task-detail-difficulty').value = task.difficulty;
+                document.getElementById('task-detail-reward').value = task.reward;
+                document.getElementById('task-detail-deadline').value = task.deadline;
+                document.getElementById('task-detail-tags').value = task.tags ? task.tags.join(',') : '';
+                document.getElementById('task-detail-description').value = task.description;
+                document.getElementById('task-detail-status').value = task.status || 'pending';
+                
+                // 保存当前任务ID
+                document.getElementById('save-task-detail').dataset.taskId = taskId;
+                
+                // 显示模态框
+                document.getElementById('task-detail-modal').classList.add('show');
+            },
+            
+            // 显示确认模态框
+            showConfirmModal: (message, confirmCallback) => {
+                document.getElementById('confirm-message').textContent = message;
+                
+                // 保存确认回调
+                const confirmBtn = document.getElementById('confirm-action');
+                confirmBtn.onclick = () => {
+                    confirmCallback();
+                    document.getElementById('confirm-modal').classList.remove('show');
+                };
+                
+                // 显示模态框
+                document.getElementById('confirm-modal').classList.add('show');
+            }
+        };
+
+        // 事件处理器
+        const eventHandler = {
+            // 初始化所有事件监听
+            init: () => {
+                // 侧边栏导航切换
+                document.querySelectorAll('.sidebar-menu-link[data-page]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        // 移除所有active类
+                        document.querySelectorAll('.sidebar-menu-link').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        
+                        // 给当前点击项添加active类
+                        e.currentTarget.classList.add('active');
+                        
+                        // 隐藏所有页面
+                        document.querySelectorAll('.page-content').forEach(page => {
+                            page.classList.add('hidden');
+                        });
+                        
+                        // 显示对应的页面
+                        const pageId = e.currentTarget.dataset.page + '-page';
+                        document.getElementById(pageId).classList.remove('hidden');
+                        
+                        // 在移动设备上点击导航后隐藏侧边栏
+                        if (window.innerWidth <= 768) {
+                            document.querySelector('.sidebar').classList.remove('show');
+                        }
+                    });
+                });
+                
+                // 移动菜单按钮
+                document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+                    document.querySelector('.sidebar').classList.toggle('show');
+                });
+                
+                // 关闭模态框按钮
+                document.getElementById('close-user-detail').addEventListener('click', () => {
+                    document.getElementById('user-detail-modal').classList.remove('show');
+                });
+                
+                document.getElementById('cancel-user-detail').addEventListener('click', () => {
+                    document.getElementById('user-detail-modal').classList.remove('show');
+                });
+                
+                document.getElementById('close-task-detail').addEventListener('click', () => {
+                    document.getElementById('task-detail-modal').classList.remove('show');
+                });
+                
+                document.getElementById('cancel-task-detail').addEventListener('click', () => {
+                    document.getElementById('task-detail-modal').classList.remove('show');
+                });
+                
+                document.getElementById('close-confirm').addEventListener('click', () => {
+                    document.getElementById('confirm-modal').classList.remove('show');
+                });
+                
+                document.getElementById('cancel-confirm').addEventListener('click', () => {
+                    document.getElementById('confirm-modal').classList.remove('show');
+                });
+                
+                // 保存用户详情
+                document.getElementById('save-user-detail').addEventListener('click', () => {
+                    const userId = document.getElementById('save-user-detail').dataset.userId;
+                    const userData = {
+                        username: document.getElementById('user-detail-username').value,
+                        phone: document.getElementById('user-detail-phone').value,
+                        points: parseInt(document.getElementById('user-detail-points').value),
+                        vipLevel: document.getElementById('user-detail-vip').value,
+                        status: document.getElementById('user-detail-status').value
+                    };
+                    
+                    if (dataManager.updateUser(userId, userData)) {
+                        // 关闭模态框
+                        document.getElementById('user-detail-modal').classList.remove('show');
+                        
+                        // 更新列表
+                        renderer.renderUsers();
+                        renderer.renderDashboardStats();
+                        
+                        // 显示成功提示
+                        alert('用户信息更新成功');
+                    }
+                });
+                
+                // 保存任务详情
+                document.getElementById('save-task-detail').addEventListener('click', () => {
+                    const taskId = document.getElementById('save-task-detail').dataset.taskId;
+                    const taskData = {
+                        title: document.getElementById('task-detail-title').value,
+                        type: document.getElementById('task-detail-type').value,
+                        difficulty: document.getElementById('task-detail-difficulty').value,
+                        reward: parseFloat(document.getElementById('task-detail-reward').value),
+                        deadline: parseInt(document.getElementById('task-detail-deadline').value),
+                        tags: document.getElementById('task-detail-tags').value ? 
+                              document.getElementById('task-detail-tags').value.split(',').map(tag => tag.trim()) : [],
+                        description: document.getElementById('task-detail-description').value,
+                        status: document.getElementById('task-detail-status').value
+                    };
+                    
+                    if (dataManager.updateTask(taskId, taskData)) {
+                        // 关闭模态框
+                        document.getElementById('task-detail-modal').classList.remove('show');
+                        
+                        // 更新列表
+                        renderer.renderTasks();
+                        renderer.renderDashboardStats();
+                        
+                        // 显示成功提示
+                        alert('任务信息更新成功');
+                    }
+                });
+                
+                // 搜索用户
+                document.getElementById('search-users').addEventListener('click', () => {
+                    const searchTerm = document.getElementById('user-search').value.toLowerCase();
+                    const users = dataManager.getUsers();
+                    const filteredUsers = users.filter(user => 
+                        user.username.toLowerCase().includes(searchTerm) || 
+                        (user.phone && user.phone.includes(searchTerm))
+                    );
+                    
+                    // 这里可以实现搜索结果的渲染逻辑
+                    console.log('搜索用户:', filteredUsers);
+                    // 实际应用中应该重新渲染表格显示过滤后的结果
+                });
+                
+                // 搜索任务
+                document.getElementById('search-tasks').addEventListener('click', () => {
+                    const searchTerm = document.getElementById('task-search').value.toLowerCase();
+                    const typeFilter = document.getElementById('task-type-filter').value;
+                    const tasks = dataManager.getTasks();
+                    
+                    let filteredTasks = tasks.filter(task => 
+                        task.title.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    if (typeFilter !== 'all') {
+                        filteredTasks = filteredTasks.filter(task => task.type === typeFilter);
+                    }
+                    
+                    console.log('搜索任务:', filteredTasks);
+                    // 实际应用中应该重新渲染表格显示过滤后的结果
+                });
+                
+                // 搜索交易
+                document.getElementById('search-transactions').addEventListener('click', () => {
+                    const searchTerm = document.getElementById('transaction-search').value.toLowerCase();
+                    const typeFilter = document.getElementById('transaction-type-filter').value;
+                    const transactions = dataManager.getTransactions();
+                    const users = dataManager.getUsers();
+                    
+                    // 创建用户ID到用户名的映射
+                    const userMap = {};
+                    users.forEach(user => {
+                        userMap[user.id] = user.username.toLowerCase();
+                    });
+                    
+                    let filteredTransactions = transactions.filter(transaction => {
+                        const username = userMap[transaction.userId] || '';
+                        return username.includes(searchTerm);
+                    });
+                    
+                    if (typeFilter !== 'all') {
+                        filteredTransactions = filteredTransactions.filter(t => t.type === typeFilter);
+                    }
+                    
+                    console.log('搜索交易:', filteredTransactions);
+                    // 实际应用中应该重新渲染表格显示过滤后的结果
+                });
+                
+                // 保存系统设置
+                document.getElementById('settings-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const settings = {
+                        serviceFee: parseFloat(document.getElementById('service-fee').value),
+                        withdrawFee: parseFloat(document.getElementById('withdraw-fee').value),
+                        minRecharge: parseInt(document.getElementById('min-recharge').value),
+                        minWithdraw: parseInt(document.getElementById('min-withdraw').value),
+                        inviteReward: parseFloat(document.getElementById('invite-reward').value),
+                        invitePercentage: parseFloat(document.getElementById('invite-percentage').value)
+                    };
+                    
+                    dataManager.saveSettings(settings);
+                    alert('系统设置保存成功');
+                });
+                
+                // 退出登录
+                document.getElementById('logout-btn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    renderer.showConfirmModal('您确定要退出登录吗？', () => {
+                        // 清除管理员登录状态
+                        localStorage.removeItem('adminLoggedIn');
+                        // 跳转到前台首页
+                        window.location.href = 'index.html';
+                    });
+                });
+            }
+        };
+
+        // 初始化管理后台
+        const initAdminPanel = () => {
+            // 检查管理员是否已登录
+            const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                // 如果未登录，显示登录提示并跳转到前台
+                alert('请先以管理员身份登录');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // 初始化事件监听
+            eventHandler.init();
+            
+            // 渲染各页面数据
+            renderer.renderDashboardStats();
+            renderer.renderUsers();
+            renderer.renderTasks();
+            renderer.renderTransactions();
+            renderer.renderSettings();
+        };
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initAdminPanel);
+    </script>
+</body>
+</html>

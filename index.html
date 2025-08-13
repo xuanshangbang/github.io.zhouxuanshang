@@ -1,0 +1,3906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务悬赏平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #374151;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* 公告栏样式 */
+        .announcement {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 0.75rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .announcement a {
+            color: #856404;
+            text-decoration: underline;
+        }
+        
+        /* 导航栏样式 */
+        nav {
+            background-color: white;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #3b82f6;
+            background-color: #f3f4f6;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+        }
+        
+        .user-menu-btn:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 0.5rem;
+            background-color: white;
+            border-radius: 0.375rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 180px;
+            padding: 0.5rem 0;
+            display: none;
+            z-index: 50;
+        }
+        
+        .dropdown.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 1rem;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 240px;
+            background-color: white;
+            box-shadow: -1px 0 3px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            padding: 2rem 1rem;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.show {
+            transform: translateX(0);
+        }
+        
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* 主内容区样式 */
+        main {
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+        
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        
+        .bg-white {
+            background-color: white;
+        }
+        
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+        
+        .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .p-5 {
+            padding: 1.25rem;
+        }
+        
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        .md\:grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        
+        .gap-4 {
+            gap: 1rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-gray-600 {
+            color: #6b7280;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .text-gray-800 {
+            color: #111827;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-end {
+            justify-content: flex-end;
+        }
+        
+        .gap-3 {
+            gap: 0.75rem;
+        }
+        
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .border {
+            border-width: 1px;
+        }
+        
+        .border-gray-300 {
+            border-color: #d1d5db;
+        }
+        
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        
+        .hover\:bg-gray-50:hover {
+            background-color: #f9fafb;
+        }
+        
+        .transition {
+            transition-property: color, background-color, border-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .bg-primary {
+            background-color: #3b82f6;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .hover\:bg-primary\/90:hover {
+            background-color: rgba(59, 130, 246, 0.9);
+        }
+        
+        /* 任务卡片样式 */
+        .task-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .task-type {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .task-type.programming {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .task-type.design {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .task-type.writing {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .task-type.data {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .task-type.research {
+            background-color: #e0e7ff;
+            color: #4338ca;
+        }
+        
+        .task-reward {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        .task-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .mt-3 {
+            margin-top: 0.75rem;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .text-gray-500 {
+            color: #9ca3af;
+        }
+        
+        .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        /* 模态框样式 */
+        .fixed {
+            position: fixed;
+        }
+        
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .bg-black\/50 {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .z-50 {
+            z-index: 50;
+        }
+        
+        .max-w-md {
+            max-width: 28rem;
+        }
+        
+        .mx-4 {
+            margin-left: 1rem;
+            margin-right: 1rem;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .hover\:text-gray-700:hover {
+            color: #374151;
+        }
+        
+        .block {
+            display: block;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        
+        .text-gray-700 {
+            color: #374151;
+        }
+        
+        .focus\:outline-none:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        
+        .focus\:ring-2:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        
+        .focus\:ring-primary:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* 表单样式 */
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            background-color: white;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-hint {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: -0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: -0.75rem;
+            margin-bottom: 1rem;
+            height: 20px;
+        }
+        
+        /* 隐藏元素 */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 客服系统样式 */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        .chatbot-window {
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: none;
+        }
+        
+        .chatbot-window.show {
+            display: flex;
+        }
+        
+        .chatbot-header {
+            background-color: #3b82f6;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .message-bot {
+            align-self: flex-start;
+        }
+        
+        .message-user {
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .message-content {
+            padding: 10px 15px;
+            border-radius: 18px;
+        }
+        
+        .message-bot .message-content {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .message-user .message-content {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chatbot-send {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .faq-questions {
+            margin-top: 10px;
+        }
+        
+        .faq-question {
+            background: none;
+            border: none;
+            color: #3b82f6;
+            text-align: left;
+            padding: 5px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: block;
+            width: 100%;
+        }
+        
+        /* 管理员控制台样式 */
+        .admin-dashboard {
+            padding: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .admin-table th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            border: none;
+        }
+        
+        .btn-approve {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .btn-reject {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        /* 会员中心样式 */
+        .vip-page {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .reward-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .reward-image {
+            height: 150px;
+            background-color: #f3f4f6;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .reward-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .reward-points {
+            color: #ef4444;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .redeem-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        .redeem-btn:hover {
+            background-color: #2563eb;
+        }
+        
+        .redeem-btn.disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        /* 代理系统样式 */
+        .agent-dashboard {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .agent-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .agent-tree {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .tree-node {
+            margin-left: 20px;
+            padding-left: 10px;
+            border-left: 1px solid #e5e7eb;
+        }
+        
+        .tree-node-header {
+            padding: 5px 0;
+            font-weight: 500;
+        }
+        
+        /* 响应式样式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .grid-cols-1.md\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-window {
+                width: 100%;
+                height: 80vh;
+                right: 0;
+                bottom: 0;
+                border-radius: 0;
+            }
+            
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 数据问题提示样式 */
+        .data-alert {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background-color: #ef4444;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .data-alert.show {
+            display: block;
+        }
+
+        /* 模态框基础样式补充 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* 登录注册表单样式 */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .auth-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            height: 20px;
+        }
+        
+        .success-message {
+            color: #10b981;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        /* 管理后台样式补充 */
+        .admin-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .admin-tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        /* 任务详情样式 */
+        .task-detail-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .task-detail-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .task-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .task-detail-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .task-detail-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+        
+        .task-detail-description {
+            line-height: 1.8;
+        }
+        
+        .task-applicants {
+            margin-top: 1rem;
+        }
+        
+        .applicant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">任务悬赏平台</a>
+            <div class="nav-links">
+                <a href="#" id="nav-tasks" class="nav-link active">任务大厅</a>
+                <a href="#" id="nav-publish" class="nav-link">发布任务</a>
+                <a href="#" id="nav-finance" class="nav-link">财务管理</a>
+                <a href="#" id="nav-promote" class="nav-link">邀请推广</a>
+                <a href="#" id="nav-vip" class="nav-link">会员中心</a>
+                <a href="#" id="nav-agent" class="nav-link">代理系统</a>
+                <a href="#" id="nav-admin" class="nav-link">管理后台</a>
+            </div>
+            <div class="user-menu">
+                <button class="user-menu-btn" id="user-menu-btn">
+                    <i class="fa fa-user-circle-o"></i>
+                    <span id="username-display">登录/注册</span>
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="dropdown hidden" id="user-menu-dropdown">
+                    <button class="dropdown-item" id="user-menu-profile">个人资料</button>
+                    <button class="dropdown-item" id="user-menu-finance">财务管理</button>
+                    <button class="dropdown-item" id="user-menu-tasks">我的任务</button>
+                    <button class="dropdown-item" id="user-menu-vip">会员中心</button>
+                    <button class="dropdown-item" id="user-menu-reset">初始化数据</button>
+                    <button class="dropdown-item" id="user-menu-logout">退出登录</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu hidden" id="mobile-menu">
+        <button class="mobile-menu-close" id="mobile-menu-close">
+            <i class="fa fa-times"></i>
+        </button>
+        <div class="mobile-links">
+            <a href="#" id="mobile-nav-tasks" class="nav-link active">任务大厅</a>
+            <a href="#" id="mobile-nav-publish" class="nav-link">发布任务</a>
+            <a href="#" id="mobile-nav-finance" class="nav-link">财务管理</a>
+            <a href="#" id="mobile-nav-promote" class="nav-link">邀请推广</a>
+            <a href="#" id="mobile-nav-vip" class="nav-link">会员中心</a>
+            <a href="#" id="mobile-nav-agent" class="nav-link">代理系统</a>
+            <a href="#" id="mobile-nav-admin" class="nav-link">管理后台</a>
+        </div>
+    </div>
+    
+    <!-- 公告栏 -->
+    <div class="announcement">
+        <div class="container">
+            欢迎使用任务悬赏平台！新用户注册即送50元任务基金 <a href="#">了解详情</a>
+        </div>
+    </div>
+    
+    <!-- 主内容区 -->
+    <main class="container">
+        <!-- 任务大厅页面 -->
+        <div id="tasks-page">
+            <h1>任务大厅</h1>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <div class="flex flex-wrap gap-3 mb-4">
+                    <button class="task-filter-btn bg-primary text-white px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="all">
+                        全部任务
+                    </button>
+                    <button class="task-filter-btn bg-gray-100 text-gray-700 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="programming">
+                        编程开发
+                    </button>
+                    <button class="task-filter-btn bg-gray-100 text-gray-700 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="design">
+                        设计创意
+                    </button>
+                    <button class="task-filter-btn bg-gray-100 text-gray-700 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="writing">
+                        文案写作
+                    </button>
+                    <button class="task-filter-btn bg-gray-100 text-gray-700 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="data">
+                        数据收集
+                    </button>
+                    <button class="task-filter-btn bg-gray-100 text-gray-700 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition" data-filter="research">
+                        调研分析
+                    </button>
+                    <div class="ml-auto">
+                        <select id="task-sort" class="form-select">
+                            <option value="latest">最新发布</option>
+                            <option value="highestReward">最高报酬</option>
+                            <option value="closestDeadline">最近截止</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="tasks-container">
+                    <!-- 任务卡片将通过JS动态生成 -->
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button id="load-more-tasks" class="btn btn-primary">加载更多</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发布任务页面 -->
+        <div id="publish-page" class="hidden">
+            <h1>发布任务</h1>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5">
+                <form id="publish-task-form">
+                    <div class="form-group">
+                        <label class="form-label" for="task-title">任务标题</label>
+                        <input type="text" id="task-title" class="form-input" required>
+                        <div class="form-error-message" id="error-title"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-type">任务类型</label>
+                        <select id="task-type" class="form-select" required>
+                            <option value="">请选择任务类型</option>
+                            <option value="programming">编程开发</option>
+                            <option value="design">设计创意</option>
+                            <option value="writing">文案写作</option>
+                            <option value="data">数据收集</option>
+                            <option value="research">调研分析</option>
+                        </select>
+                        <div class="form-error-message" id="error-type"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-difficulty">任务难度</label>
+                        <select id="task-difficulty" class="form-select" required>
+                            <option value="">请选择难度</option>
+                            <option value="easy">简单</option>
+                            <option value="medium">中等</option>
+                            <option value="hard">困难</option>
+                        </select>
+                        <div class="form-error-message" id="error-difficulty"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-reward">任务报酬 (元)</label>
+                        <input type="number" id="task-reward" class="form-input" min="10" required>
+                        <div class="form-hint">最低10元</div>
+                        <div class="form-error-message" id="error-reward"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-deadline">截止时间 (天)</label>
+                        <input type="number" id="task-deadline" class="form-input" min="1" max="30" required>
+                        <div class="form-hint">1-30天</div>
+                        <div class="form-error-message" id="error-deadline"></div>
+                    </div>
+                            <!-- 登录注册模态框 -->
+        <div class="modal" id="auth-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>账号登录/注册</h2>
+                    <button class="modal-close" id="auth-modal-close">&times;</button>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-form="login">登录</button>
+                    <button class="auth-tab" data-form="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <form class="auth-form active" id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-phone">手机号</label>
+                        <input type="tel" id="login-phone" class="form-input" required>
+                        <div class="form-error-message" id="login-error-phone"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">密码</label>
+                        <input type="password" id="login-password" class="form-input" required>
+                        <div class="form-error-message" id="login-error-password"></div>
+                    </div>
+                    
+                    <div class="form-error" id="login-error"></div>
+                    
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">登录</button>
+                    </div>
+                </form>
+                
+                <!-- 注册表单 -->
+                <form class="auth-form" id="register-form">
+                    <div class="form-group">
+                        <label class="form-label" for="register-phone">手机号</label>
+                        <input type="tel" id="register-phone" class="form-input" required>
+                        <div class="form-hint">请输入11位手机号码</div>
+                        <div class="form-error-message" id="register-error-phone"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="register-invite">邀请码</label>
+                        <input type="text" id="register-invite" class="form-input" required>
+                        <div class="form-hint">邀请码为10001</div>
+                        <div class="form-error-message" id="register-error-invite"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">密码</label>
+                        <input type="password" id="register-password" class="form-input" required>
+                        <div class="form-hint">至少6位字符</div>
+                        <div class="form-error-message" id="register-error-password"></div>
+                    </div>
+                    
+                    <div class="form-error" id="register-error"></div>
+                    
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">注册</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- 登录注册模态框 -->
+<div class="modal" id="auth-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>账户登录/注册</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="login-tab">登录</button>
+            <button class="auth-tab" id="register-tab">注册</button>
+        </div>
+        
+        <form class="auth-form active" id="login-form">
+            <div class="form-group">
+                <label class="form-label" for="login-username">用户名</label>
+                <input type="text" id="login-username" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="login-password">密码</label>
+                <input type="password" id="login-password" class="form-input" required>
+            </div>
+            
+            <div class="form-error" id="login-error"></div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary">取消</button>
+                <button type="submit" class="btn btn-primary">登录</button>
+            </div>
+        </form>
+        
+        <form class="auth-form" id="register-form">
+            <div class="form-group">
+                <label class="form-label" for="register-username">用户名</label>
+                <input type="text" id="register-username" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="register-password">密码</label>
+                <input type="password" id="register-password" class="form-input" required>
+                <div class="form-hint">至少6个字符</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="register-confirm-password">确认密码</label>
+                <input type="password" id="register-confirm-password" class="form-input" required>
+            </div>
+            
+            <div class="form-error" id="register-error"></div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary">取消</button>
+                <button type="submit" class="btn btn-primary">注册</button>
+            </div>
+        </form>
+    </div>
+</div>
+    </main>
+    
+    <!-- 客服系统 -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h3>在线客服</h3>
+                <button class="chatbot-close" id="chatbot-close">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message message-bot">
+                    <div class="message-content">
+                        您好！有什么可以帮助您的吗？
+                    </div>
+                </div>
+                <div class="faq-questions">
+                    <button class="faq-question">如何发布任务？</button>
+                    <button class="faq-question">如何提现？</button>
+                    <button class="faq-question">会员有什么权益？</button>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="输入消息..." id="chatbot-input">
+                <button class="chatbot-send" id="chatbot-send">发送</button>
+            </div>
+        </div>
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fa fa-comments"></i>
+        </div>
+    </div>
+    
+    <script>
+        // 初始化管理员账号和本地存储
+        function initApp() {
+            // 检查是否已有用户数据
+            if (!localStorage.getItem('users')) {
+                // 创建管理员账号 (手机号: 10000000000, 密码: admin123, 邀请码: 10001)
+                const adminUser = {
+                    id: 'admin',
+                    phone: '10000000000',
+                    password: 'admin123',
+                    inviteCode: '10001',
+                    role: 'admin',
+                    balance: 0,
+                    tasks: [],
+                    created: new Date().toISOString()
+                };
+                
+                // 存储到本地存储
+                localStorage.setItem('users', JSON.stringify([adminUser]));
+            }
+            
+            // 检查是否有任务数据
+            if (!localStorage.getItem('tasks')) {
+                localStorage.setItem('tasks', JSON.stringify([]));
+            }
+            
+            // 检查登录状态
+            checkLoginStatus();
+        }
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const usernameDisplay = document.getElementById('username-display');
+            
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                usernameDisplay.textContent = user.phone;
+                
+                // 根据用户角色显示不同导航
+                const adminLinks = document.querySelectorAll('#nav-admin, #mobile-nav-admin');
+                if (user.role === 'admin') {
+                    adminLinks.forEach(link => link.style.display = 'block');
+                } else {
+                    adminLinks.forEach(link => link.style.display = 'none');
+                }
+            } else {
+                usernameDisplay.textContent = '登录/注册';
+                document.querySelectorAll('#nav-admin, #mobile-nav-admin').forEach(link => {
+                    link.style.display = 'none';
+                });
+            }
+        }
+        
+        // 登录注册功能
+        function setupAuth() {
+            const authModal = document.getElementById('auth-modal');
+            const authModalClose = document.getElementById('auth-modal-close');
+            const userMenuBtn = document.getElementById('user-menu-btn');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const logoutBtn = document.getElementById('user-menu-logout');
+            
+            // 打开登录注册模态框
+            userMenuBtn.addEventListener('click', (e) => {
+                const currentUser = localStorage.getItem('currentUser');
+                if (!currentUser) {
+                    authModal.classList.add('show');
+                }
+            });
+            
+            // 关闭模态框
+            authModalClose.addEventListener('click', () => {
+                authModal.classList.remove('show');
+                clearAuthErrors();
+            });
+            
+            // 切换登录/注册表单
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const formType = tab.getAttribute('data-form');
+                    
+                    // 更新标签状态
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // 更新表单显示
+                    loginForm.classList.remove('active');
+                    registerForm.classList.remove('active');
+                    document.getElementById(`${formType}-form`).classList.add('active');
+                    
+                    clearAuthErrors();
+                });
+            });
+            
+            // 登录表单提交
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearAuthErrors();
+                
+                const phone = document.getElementById('login-phone').value;
+                const password = document.getElementById('login-password').value;
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const errorElement = document.getElementById('login-error');
+                
+                // 验证
+                let isValid = true;
+                
+                if (!/^1[3-9]\d{9}$/.test(phone)) {
+                    document.getElementById('login-error-phone').textContent = '请输入有效的手机号';
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    document.getElementById('login-error-password').textContent = '请输入密码';
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // 查找用户
+                const user = users.find(u => u.phone === phone && u.password === password);
+                
+                if (user) {
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    authModal.classList.remove('show');
+                    checkLoginStatus();
+                    loginForm.reset();
+                } else {
+                    errorElement.textContent = '手机号或密码错误';
+                }
+            });
+            
+            // 注册表单提交
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearAuthErrors();
+                
+                const phone = document.getElementById('register-phone').value;
+                const inviteCode = document.getElementById('register-invite').value;
+                const password = document.getElementById('register-password').value;
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const errorElement = document.getElementById('register-error');
+                
+                // 验证
+                let isValid = true;
+                
+                if (!/^1[3-9]\d{9}$/.test(phone)) {
+                    document.getElementById('register-error-phone').textContent = '请输入有效的手机号';
+                    isValid = false;
+                }
+                
+                if (inviteCode !== '10001') {
+                    document.getElementById('register-error-invite').textContent = '邀请码不正确';
+                    isValid = false;
+                }
+                
+                if (password.length < 6) {
+                    document.getElementById('register-error-password').textContent = '密码至少6位';
+                    isValid = false;
+                }
+                
+                // 检查手机号是否已注册
+                if (users.some(u => u.phone === phone)) {
+                    document.getElementById('register-error-phone').textContent = '该手机号已注册';
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // 创建新用户
+                const newUser = {
+                    id: Date.now().toString(),
+                    phone: phone,
+                    password: password,
+                    inviteCode: inviteCode,
+                    role: 'user',
+                    balance: 50, // 新用户赠送50元
+                    tasks: [],
+                    created: new Date().toISOString()
+                };
+                
+                // 保存用户
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify(newUser));
+                
+                // 注册成功处理
+                authModal.classList.remove('show');
+                checkLoginStatus();
+                registerForm.reset();
+            });
+            
+            // 退出登录
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem('currentUser');
+                document.getElementById('user-menu-dropdown').classList.add('hidden');
+                checkLoginStatus();
+            });
+        }
+        
+        // 清除登录注册错误信息
+        function clearAuthErrors() {
+            document.querySelectorAll('.form-error-message, .form-error').forEach(el => {
+                el.textContent = '';
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            setupAuth();
+            
+            // 其他现有功能代码...
+        });
+    </script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="router.js"></script>
+<script src="tasks.js"></script>
+<script src="ui.js"></script>
+<script src="data.js"></script>
+<script src="tuichu.js"></script>
+</body>
+</html>
+                    <div class="form-group">
+                        <label class="form-label" for="task-tags">任务标签 (用逗号分隔)</label>
+                        <input type="text" id="task-tags" class="form-input">
+                        <div class="form-hint">例如: 网站,前端,JavaScript</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="task-description">任务描述</label>
+                        <textarea id="task-description" class="form-textarea" required></textarea>
+                        <div class="form-error-message" id="error-description"></div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <h3>费用计算</h3>
+                        <div class="flex justify-between mb-2">
+                            <span>任务报酬</span>
+                            <span id="fee-reward">¥0.00</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span>平台服务费 (10%)</span>
+                            <span id="fee-service">¥0.00</span>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <span>总计应付</span>
+                            <span id="fee-total">¥0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-3">
+                        <button type="button" id="cancel-publish" class="btn border border-gray-300">取消</button>
+                        <button type="submit" class="btn btn-primary">发布任务</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- 财务管理页面 -->
+        <div id="finance-page" class="hidden">
+            <h1>财务管理</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-5 text-center">
+                    <div class="text-gray-600 mb-2">账户余额</div>
+                    <div class="text-2xl font-bold text-gray-800" id="finance-balance">¥0.00</div>
+                    <button id="finance-recharge" class="btn btn-primary mt-3">充值</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-5 text-center">
+                    <div class="text-gray-600 mb-2">可提现金额</div>
+                    <div class="text-2xl font-bold text-gray-800" id="finance-withdraw">¥0.00</div>
+                    <button id="finance-withdraw-btn" class="btn btn-primary mt-3">提现</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-5 text-center">
+                    <div class="text-gray-600 mb-2">我的积分</div>
+                    <div class="text-2xl font-bold text-gray-800" id="finance-points">0</div>
+                    <button id="go-to-redeem" class="btn btn-primary mt-3">去兑换</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5">
+                <h2>交易记录</h2>
+                <div class="mb-4">
+                    <select id="transaction-filter" class="form-select">
+                        <option value="all">全部交易</option>
+                        <option value="recharge">充值</option>
+                        <option value="withdraw">提现</option>
+                        <option value="publish_task">发布任务</option>
+                        <option value="complete_task">完成任务</option>
+                        <option value="invite_reward">邀请奖励</option>
+                    </select>
+                </div>
+                <div id="transactions-list">
+                    <!-- 交易记录将通过JS动态生成 -->
+                    <div class="text-center py-10 text-gray-500">
+                        暂无交易记录
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 邀请推广页面 -->
+        <div id="promote-page" class="hidden">
+            <h1>邀请推广</h1>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <h2>我的邀请码</h2>
+                <div class="flex gap-3 mt-3">
+                    <input type="text" id="my-invite-code" class="form-input" readonly>
+                    <button id="copy-invite-code" class="btn btn-secondary">复制</button>
+                </div>
+                
+                <div class="mt-6">
+                    <h3>邀请链接</h3>
+                    <div class="flex gap-3 mt-2">
+                        <input type="text" id="invite-link" class="form-input" readonly>
+                        <button id="copy-invite-link" class="btn btn-secondary">复制</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5">
+                <h2>邀请记录</h2>
+                <div class="overflow-x-auto">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>被邀请人</th>
+                                <th>注册时间</th>
+                                <th>状态</th>
+                                <th>奖励</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invite-records">
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-gray-500">暂无邀请记录</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 会员中心页面 -->
+        <div id="vip-page" class="hidden">
+            <h1>会员中心</h1>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2>我的会员等级</h2>
+                        <div class="mt-2">
+                            <span id="vip-level">普通会员</span>
+                            <div class="mt-2">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div id="vip-progress" class="bg-primary h-2.5 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <div class="mt-1 text-sm text-gray-600">
+                                    当前积分: <span id="vip-current-points">0</span> / <span id="vip-next-points">1000</span> (下一等级)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-gray-600">会员有效期</div>
+                        <div id="vip-expiry" class="font-bold">永久有效</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <h2>会员特权</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">普通会员</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                            <li>发布普通任务</li>
+                            <li>参与任务竞标</li>
+                            <li>基础客服支持</li>
+                        </ul>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">白银会员</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                            <li>普通会员全部特权</li>
+                            <li>发布任务手续费9折</li>
+                            <li>优先匹配任务</li>
+                            <li>每月免费提现2次</li>
+                        </ul>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">黄金会员</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                            <li>白银会员全部特权</li>
+                            <li>发布任务手续费7折</li>
+                            <li>专属客服</li>
+                            <li>免费提现</li>
+                            <li>任务加急处理</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5">
+                <h2>积分兑换</h2>
+                <div class="rewards-grid" id="rewards-container">
+                    <!-- 兑换商品将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 代理系统页面 -->
+        <div id="agent-page" class="hidden">
+            <h1>代理系统</h1>
+            
+            <div class="agent-stats">
+                <div class="stat-card">
+                    <div class="text-gray-600">团队人数</div>
+                    <div class="stat-value" id="agent-team-count">0</div>
+                    <div class="text-sm text-gray-500">直接邀请: <span id="agent-direct-count">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-gray-600">团队总交易额</div>
+                    <div class="stat-value" id="agent-team-trade">¥0.00</div>
+                    <div class="text-sm text-gray-500">本月: <span id="agent-month-trade">¥0.00</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-gray-600">已赚佣金</div>
+                    <div class="stat-value" id="agent-earned">¥0.00</div>
+                    <div class="text-sm text-gray-500">待结算: <span id="agent-pending">¥0.00</span></div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+                <h2>代理佣金比例</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">一级代理</h3>
+                        <div class="text-2xl font-bold text-primary">15%</div>
+                        <div class="text-sm text-gray-600 mt-1">直接邀请用户交易佣金</div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">二级代理</h3>
+                        <div class="text-2xl font-bold text-primary">8%</div>
+                        <div class="text-sm text-gray-600 mt-1">间接邀请用户交易佣金</div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">三级代理</h3>
+                        <div class="text-2xl font-bold text-primary">5%</div>
+                        <div class="text-sm text-gray-600 mt-1">三级邀请用户交易佣金</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="agent-tree">
+                <h2>我的团队</h2>
+                <div id="agent-tree-container" class="mt-4">
+                    <div class="tree-node-header" id="agent-self">
+                        <i class="fa fa-user-circle"></i> 您的账号
+                    </div>
+                    <div id="agent-direct-team" class="tree-node">
+                        <!-- 直接邀请的用户将在这里显示 -->
+                        <div class="text-gray-500 text-sm mt-2">暂无直接邀请的用户</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 管理后台页面 -->
+        <div id="admin-page" class="hidden">
+            <h1>管理后台</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="text-gray-600">总用户数</div>
+                    <div class="stat-value" id="admin-total-users">0</div>
+                    <div class="text-sm text-gray-500">今日新增: <span id="admin-today-users">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-gray-600">总任务数</div>
+                    <div class="stat-value" id="admin-total-tasks">0</div>
+                    <div class="text-sm text-gray-500">今日新增: <span id="admin-today-tasks">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-gray-600">总交易额</div>
+                    <div class="stat-value" id="admin-total-trade">¥0.00</div>
+                    <div class="text-sm text-gray-500">今日: <span id="admin-today-trade">¥0.00</span></div>
+                </div>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="users">用户管理</button>
+                <button class="admin-tab" data-tab="tasks">任务管理</button>
+                <button class="admin-tab" data-tab="transactions">交易管理</button>
+            </div>
+            
+            <div class="admin-content active" id="admin-users">
+                <div class="bg-white rounded-xl shadow-sm p-5">
+                    <h2>用户列表</h2>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>用户名</th>
+                                    <th>注册时间</th>
+                                    <th>会员等级</th>
+                                    <th>账户余额</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-list">
+                                <!-- 用户列表将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-content" id="admin-tasks">
+                <div class="bg-white rounded-xl shadow-sm p-5">
+                    <h2>任务列表</h2>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>标题</th>
+                                    <th>类型</th>
+                                    <th>发布者</th>
+                                    <th>报酬</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-tasks-list">
+                                <!-- 任务列表将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-content" id="admin-transactions">
+                <div class="bg-white rounded-xl shadow-sm p-5">
+                    <h2>交易记录</h2>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>用户</th>
+                                    <th>类型</th>
+                                    <th>金额</th>
+                                    <th>时间</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-transactions-list">
+                                <!-- 交易记录将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 任务详情页面 -->
+        <div id="task-detail-page" class="hidden">
+            <button id="back-to-tasks" class="btn btn-secondary mb-4">
+                <i class="fa fa-arrow-left"></i> 返回任务列表
+            </button>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5 mb-6" id="task-detail-container">
+                <!-- 任务详情将通过JS动态生成 -->
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm p-5" id="task-applicants-container">
+                <h2>申请列表</h2>
+                <div id="applicants-list">
+                    <!-- 申请列表将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 登录注册模态框 -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-lg font-bold">账户登录</h3>
+                <button class="modal-close" id="auth-modal-close">&times;</button>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-form="login">登录</button>
+                <button class="auth-tab" data-form="register">注册</button>
+            </div>
+            
+            <div class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-username">用户名</label>
+                    <input type="text" id="login-username" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="login-password">密码</label>
+                    <input type="password" id="login-password" class="form-input" required>
+                </div>
+                
+                <div class="form-error" id="login-error"></div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="login-cancel">取消</button>
+                    <button type="submit" class="btn btn-primary">登录</button>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label class="form-label" for="register-username">用户名</label>
+                    <input type="text" id="register-username" class="form-input" required>
+                    <div class="form-hint">3-20个字符，可包含字母、数字和下划线</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-password">密码</label>
+                    <input type="password" id="register-password" class="form-input" required>
+                    <div class="form-hint">至少6个字符，包含字母和数字</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-confirm">确认密码</label>
+                    <input type="password" id="register-confirm" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-invite">邀请码 (可选)</label>
+                    <input type="text" id="register-invite" class="form-input">
+                </div>
+                
+                <div class="form-error" id="register-error"></div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="register-cancel">取消</button>
+                    <button type="submit" class="btn btn-primary">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 充值模态框 -->
+    <div class="modal" id="recharge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-lg font-bold">账户充值</h3>
+                <button class="modal-close" id="recharge-modal-close">&times;</button>
+            </div>
+            
+            <form id="recharge-form">
+                <div class="form-group">
+                    <label class="form-label" for="recharge-amount">充值金额 (元)</label>
+                    <input type="number" id="recharge-amount" class="form-input" min="10" required>
+                    <div class="form-hint">最低充值10元</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">支付方式</label>
+                    <div class="flex gap-3 mb-1">
+                        <label class="flex items-center">
+                            <input type="radio" name="payment-method" value="alipay" checked>
+                            <span class="ml-2">支付宝</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment-method" value="wechat">
+                            <span class="ml-2">微信支付</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="recharge-cancel">取消</button>
+                    <button type="submit" class="btn btn-primary">确认充值</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 提现模态框 -->
+    <div class="modal" id="withdraw-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-lg font-bold">申请提现</h3>
+                <button class="modal-close" id="withdraw-modal-close">&times;</button>
+            </div>
+            
+            <form id="withdraw-form">
+                <div class="form-group">
+                    <label class="form-label" for="withdraw-amount">提现金额 (元)</label>
+                    <input type="number" id="withdraw-amount" class="form-input" min="50" required>
+                    <div class="form-hint">最低提现50元，当前可提现: <span id="withdraw-available">¥0.00</span></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="withdraw-account">收款账户</label>
+                    <input type="text" id="withdraw-account" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">账户类型</label>
+                    <div class="flex gap-3 mb-1">
+                        <label class="flex items-center">
+                            <input type="radio" name="withdraw-type" value="alipay" checked>
+                            <span class="ml-2">支付宝</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="withdraw-type" value="wechat">
+                            <span class="ml-2">微信</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="withdraw-type" value="bank">
+                            <span class="ml-2">银行卡</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="withdraw-cancel">取消</button>
+                    <button type="submit" class="btn btn-primary">确认提现</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 任务操作模态框 -->
+    <div class="modal" id="task-action-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-lg font-bold" id="task-action-title">接受任务</h3>
+                <button class="modal-close" id="task-action-modal-close">&times;</button>
+            </div>
+            
+            <div id="task-action-content">
+                <p>您确定要接受此任务吗？接受后请在规定时间内完成。</p>
+                
+                <div class="form-group mt-4">
+                    <label class="form-label" for="task-action-note">备注 (可选)</label>
+                    <textarea id="task-action-note" class="form-textarea"></textarea>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="task-action-cancel">取消</button>
+                <button type="button" class="btn btn-primary" id="task-action-confirm">确认接受</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 通知提示 -->
+    <div class="data-alert" id="notification"></div>
+    
+    <!-- 客服系统 -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h3>在线客服</h3>
+                <button class="chatbot-close" id="chatbot-close">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message message-bot">
+                    <div class="message-content">
+                        您好！我是任务悬赏平台的客服助手，有什么可以帮助您的吗？
+                    </div>
+                </div>
+                <div class="faq-questions">
+                    <button class="faq-question">如何发布任务？</button>
+                    <button class="faq-question">如何提现？</button>
+                    <button class="faq-question">会员有什么特权？</button>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="输入您的问题...">
+                <button class="chatbot-send" id="chatbot-send">发送</button>
+            </div>
+        </div>
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fa fa-comments"></i>
+        </div>
+    </div>
+    
+    <script>
+        // 全局数据存储
+        const appData = {
+            currentUser: null,
+            users: [],
+            tasks: [],
+            transactions: [],
+            invites: [],
+            rewards: [
+                { id: 1, name: "50元现金券", points: 5000, image: "https://via.placeholder.com/150?text=50元现金券" },
+                { id: 2, name: "白银会员月卡", points: 3000, image: "https://via.placeholder.com/150?text=白银会员" },
+                { id: 3, name: "任务发布优惠券", points: 1000, image: "https://via.placeholder.com/150?text=优惠券" },
+                { id: 4, name: "提现手续费减免券", points: 800, image: "https://via.placeholder.com/150?text=减免券" }
+            ],
+            currentTaskId: null,
+            currentFilter: 'all',
+            currentSort: 'latest',
+            tasksPerPage: 5,
+            currentPage: 1
+        };
+        
+        // DOM 元素
+        const elements = {
+            // 页面容器
+            pages: {
+                tasks: document.getElementById('tasks-page'),
+                publish: document.getElementById('publish-page'),
+                finance: document.getElementById('finance-page'),
+                promote: document.getElementById('promote-page'),
+                vip: document.getElementById('vip-page'),
+                agent: document.getElementById('agent-page'),
+                admin: document.getElementById('admin-page'),
+                taskDetail: document.getElementById('task-detail-page')
+            },
+            
+            // 导航元素
+            navLinks: {
+                tasks: document.getElementById('nav-tasks'),
+                publish: document.getElementById('nav-publish'),
+                finance: document.getElementById('nav-finance'),
+                promote: document.getElementById('nav-promote'),
+                vip: document.getElementById('nav-vip'),
+                agent: document.getElementById('nav-agent'),
+                admin: document.getElementById('nav-admin'),
+                mobileTasks: document.getElementById('mobile-nav-tasks'),
+                mobilePublish: document.getElementById('mobile-nav-publish'),
+                mobileFinance: document.getElementById('mobile-nav-finance'),
+                mobilePromote: document.getElementById('mobile-nav-promote'),
+                mobileVip: document.getElementById('mobile-nav-vip'),
+                mobileAgent: document.getElementById('mobile-nav-agent'),
+                mobileAdmin: document.getElementById('mobile-nav-admin')
+            },
+            
+            // 用户菜单
+            userMenu: {
+                btn: document.getElementById('user-menu-btn'),
+                dropdown: document.getElementById('user-menu-dropdown'),
+                usernameDisplay: document.getElementById('username-display'),
+                items: {
+                    profile: document.getElementById('user-menu-profile'),
+                    finance: document.getElementById('user-menu-finance'),
+                    tasks: document.getElementById('user-menu-tasks'),
+                    vip: document.getElementById('user-menu-vip'),
+                    reset: document.getElementById('user-menu-reset'),
+                    logout: document.getElementById('user-menu-logout')
+                }
+            },
+            
+            // 移动端菜单
+            mobileMenu: {
+                container: document.getElementById('mobile-menu'),
+                btn: document.getElementById('mobile-menu-btn'),
+                closeBtn: document.getElementById('mobile-menu-close')
+            },
+            
+            // 任务大厅
+            tasks: {
+                container: document.getElementById('tasks-container'),
+                filterBtns: document.querySelectorAll('.task-filter-btn'),
+                sortSelect: document.getElementById('task-sort'),
+                loadMoreBtn: document.getElementById('load-more-tasks')
+            },
+            
+            // 发布任务
+            publish: {
+                form: document.getElementById('publish-task-form'),
+                title: document.getElementById('task-title'),
+                type: document.getElementById('task-type'),
+                difficulty: document.getElementById('task-difficulty'),
+                reward: document.getElementById('task-reward'),
+                deadline: document.getElementById('task-deadline'),
+                tags: document.getElementById('task-tags'),
+                description: document.getElementById('task-description'),
+                cancelBtn: document.getElementById('cancel-publish'),
+                feeReward: document.getElementById('fee-reward'),
+                feeService: document.getElementById('fee-service'),
+                feeTotal: document.getElementById('fee-total'),
+                errors: {
+                    title: document.getElementById('error-title'),
+                    type: document.getElementById('error-type'),
+                    difficulty: document.getElementById('error-difficulty'),
+                    reward: document.getElementById('error-reward'),
+                    deadline: document.getElementById('error-deadline'),
+                    description: document.getElementById('error-description')
+                }
+            },
+            
+            // 财务管理
+            finance: {
+                balance: document.getElementById('finance-balance'),
+                withdrawable: document.getElementById('finance-withdraw'),
+                points: document.getElementById('finance-points'),
+                rechargeBtn: document.getElementById('finance-recharge'),
+                withdrawBtn: document.getElementById('finance-withdraw-btn'),
+                goToRedeemBtn: document.getElementById('go-to-redeem'),
+                transactionFilter: document.getElementById('transaction-filter'),
+                transactionsList: document.getElementById('transactions-list')
+            },
+            
+            // 邀请推广
+            promote: {
+                inviteCode: document.getElementById('my-invite-code'),
+                inviteLink: document.getElementById('invite-link'),
+                copyCodeBtn: document.getElementById('copy-invite-code'),
+                copyLinkBtn: document.getElementById('copy-invite-link'),
+                records: document.getElementById('invite-records')
+            },
+            
+            // 会员中心
+            vip: {
+                level: document.getElementById('vip-level'),
+                progress: document.getElementById('vip-progress'),
+                currentPoints: document.getElementById('vip-current-points'),
+                nextPoints: document.getElementById('vip-next-points'),
+                expiry: document.getElementById('vip-expiry'),
+                rewardsContainer: document.getElementById('rewards-container')
+            },
+            
+            // 代理系统
+            agent: {
+                teamCount: document.getElementById('agent-team-count'),
+                directCount: document.getElementById('agent-direct-count'),
+                teamTrade: document.getElementById('agent-team-trade'),
+                monthTrade: document.getElementById('agent-month-trade'),
+                earned: document.getElementById('agent-earned'),
+                pending: document.getElementById('agent-pending'),
+                self: document.getElementById('agent-self'),
+                directTeam: document.getElementById('agent-direct-team')
+            },
+            
+            // 管理后台
+            admin: {
+                totalUsers: document.getElementById('admin-total-users'),
+                todayUsers: document.getElementById('admin-today-users'),
+                totalTasks: document.getElementById('admin-total-tasks'),
+                todayTasks: document.getElementById('admin-today-tasks'),
+                totalTrade: document.getElementById('admin-total-trade'),
+                todayTrade: document.getElementById('admin-today-trade'),
+                tabs: document.querySelectorAll('.admin-tab'),
+                contents: {
+                    users: document.getElementById('admin-users'),
+                    tasks: document.getElementById('admin-tasks'),
+                    transactions: document.getElementById('admin-transactions')
+                },
+                lists: {
+                    users: document.getElementById('admin-users-list'),
+                    tasks: document.getElementById('admin-tasks-list'),
+                    transactions: document.getElementById('admin-transactions-list')
+                }
+            },
+            
+            // 任务详情
+            taskDetail: {
+                container: document.getElementById('task-detail-container'),
+                applicantsContainer: document.getElementById('task-applicants-container'),
+                applicantsList: document.getElementById('applicants-list'),
+                backBtn: document.getElementById('back-to-tasks')
+            },
+            
+            // 模态框
+            modals: {
+                auth: document.getElementById('auth-modal'),
+                recharge: document.getElementById('recharge-modal'),
+                withdraw: document.getElementById('withdraw-modal'),
+                taskAction: document.getElementById('task-action-modal')
+            },
+            
+            // 登录注册
+            auth: {
+                closeBtn: document.getElementById('auth-modal-close'),
+                tabs: document.querySelectorAll('.auth-tab'),
+                forms: {
+                    login: document.getElementById('login-form'),
+                    register: document.getElementById('register-form')
+                },
+                login: {
+                    username: document.getElementById('login-username'),
+                    password: document.getElementById('login-password'),
+                    error: document.getElementById('login-error'),
+                    cancelBtn: document.getElementById('login-cancel')
+                },
+                register: {
+                    username: document.getElementById('register-username'),
+                    password: document.getElementById('register-password'),
+                    confirm: document.getElementById('register-confirm'),
+                    invite: document.getElementById('register-invite'),
+                    error: document.getElementById('register-error'),
+                    cancelBtn: document.getElementById('register-cancel')
+                }
+            },
+            
+            // 充值
+            recharge: {
+                closeBtn: document.getElementById('recharge-modal-close'),
+                form: document.getElementById('recharge-form'),
+                amount: document.getElementById('recharge-amount'),
+                cancelBtn: document.getElementById('recharge-cancel')
+            },
+            
+            // 提现
+            withdraw: {
+                closeBtn: document.getElementById('withdraw-modal-close'),
+                form: document.getElementById('withdraw-form'),
+                amount: document.getElementById('withdraw-amount'),
+                account: document.getElementById('withdraw-account'),
+                available: document.getElementById('withdraw-available'),
+                cancelBtn: document.getElementById('withdraw-cancel')
+            },
+            
+            // 任务操作
+            taskAction: {
+                closeBtn: document.getElementById('task-action-modal-close'),
+                title: document.getElementById('task-action-title'),
+                note: document.getElementById('task-action-note'),
+                cancelBtn: document.getElementById('task-action-cancel'),
+                confirmBtn: document.getElementById('task-action-confirm')
+            },
+            
+            // 通知
+            notification: document.getElementById('notification'),
+            
+            // 客服系统
+            chatbot: {
+                window: document.getElementById('chatbot-window'),
+                toggle: document.getElementById('chatbot-toggle'),
+                close: document.getElementById('chatbot-close'),
+                messages: document.getElementById('chatbot-messages'),
+                input: document.getElementById('chatbot-input'),
+                send: document.getElementById('chatbot-send'),
+                faqQuestions: document.querySelectorAll('.faq-question')
+            }
+        };
+        
+        // 工具函数
+        const utils = {
+            // 格式化日期
+            formatDate: (date) => {
+                const d = new Date(date);
+                return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')} ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+            },
+            
+            // 格式化金额
+            formatCurrency: (amount) => {
+                return `¥${parseFloat(amount).toFixed(2)}`;
+            },
+            
+            // 生成随机ID
+            generateId: () => {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+            },
+            
+            // 显示通知
+            showNotification: (message, type = 'info') => {
+                const notification = elements.notification;
+                notification.textContent = message;
+                notification.className = 'data-alert';
+                
+                if (type === 'error') {
+                    notification.classList.add('bg-red-500');
+                } else if (type === 'success') {
+                    notification.classList.add('bg-green-500');
+                } else {
+                    notification.classList.add('bg-blue-500');
+                }
+                
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            },
+            
+            // 复制到剪贴板
+            copyToClipboard: (text) => {
+                navigator.clipboard.writeText(text).then(() => {
+                    utils.showNotification('复制成功', 'success');
+                }).catch(err => {
+                    utils.showNotification('复制失败，请手动复制', 'error');
+                    console.error('无法复制文本: ', err);
+                });
+            },
+            
+            // 验证表单
+            validateForm: (formData, rules) => {
+                const errors = {};
+                
+                for (const [field, value] of Object.entries(formData)) {
+                    if (rules[field]) {
+                        if (rules[field].required && (!value || value.trim() === '')) {
+                            errors[field] = rules[field].requiredMessage || '此字段为必填项';
+                        }
+                        
+                        if (rules[field].minLength && value.length < rules[field].minLength) {
+                            errors[field] = rules[field].minLengthMessage || `至少需要${rules[field].minLength}个字符`;
+                        }
+                        
+                        if (rules[field].maxLength && value.length > rules[field].maxLength) {
+                            errors[field] = rules[field].maxLengthMessage || `最多不能超过${rules[field].maxLength}个字符`;
+                        }
+                        
+                        if (rules[field].pattern && !rules[field].pattern.test(value)) {
+                            errors[field] = rules[field].patternMessage || '输入格式不正确';
+                        }
+                        
+                        if (rules[field].min && parseFloat(value) < rules[field].min) {
+                            errors[field] = rules[field].minMessage || `最小值为${rules[field].min}`;
+                        }
+                        
+                        if (rules[field].max && parseFloat(value) > rules[field].max) {
+                            errors[field] = rules[field].maxMessage || `最大值为${rules[field].max}`;
+                        }
+                    }
+                }
+                
+                // 特殊验证：密码确认
+                if (formData.password && formData.confirm && formData.password !== formData.confirm) {
+                    errors.confirm = '两次输入的密码不一致';
+                }
+                
+                return errors;
+            },
+            
+            // 显示表单错误
+            displayFormErrors: (errors, errorElements) => {
+                // 清除所有错误
+                for (const [field, element] of Object.entries(errorElements)) {
+                    element.textContent = '';
+                    if (document.getElementById(field)) {
+                        document.getElementById(field).classList.remove('error');
+                    }
+                }
+                
+                // 显示错误
+                for (const [field, message] of Object.entries(errors)) {
+                    if (errorElements[field]) {
+                        errorElements[field].textContent = message;
+                        if (document.getElementById(field)) {
+                            document.getElementById(field).classList.add('error');
+                        }
+                    }
+                }
+            }
+        };
+        
+        // 数据管理
+        const dataManager = {
+            // 初始化数据
+            init: () => {
+                // 从本地存储加载数据
+                const savedUsers = localStorage.getItem('taskPlatformUsers');
+                const savedTasks = localStorage.getItem('taskPlatformTasks');
+                const savedTransactions = localStorage.getItem('taskPlatformTransactions');
+                const savedInvites = localStorage.getItem('taskPlatformInvites');
+                const currentUser = localStorage.getItem('taskPlatformCurrentUser');
+                
+                if (savedUsers) appData.users = JSON.parse(savedUsers);
+                if (savedTasks) appData.tasks = JSON.parse(savedTasks);
+                if (savedTransactions) appData.transactions = JSON.parse(savedTransactions);
+                if (savedInvites) appData.invites = JSON.parse(savedInvites);
+                if (currentUser) appData.currentUser = JSON.parse(currentUser);
+                
+                // 如果没有数据，初始化演示数据
+                if (appData.users.length === 0) {
+                    dataManager.initDemoData();
+                }
+            },
+            
+            // 初始化演示数据
+            initDemoData: () => {
+                // 创建管理员用户
+                const adminUser = {
+                    id: utils.generateId(),
+                    username: 'admin',
+                    password: 'admin123', // 实际应用中应加密存储
+                    role: 'admin',
+                    balance: 10000,
+                    withdrawable: 10000,
+                    points: 50000,
+                    vipLevel: 'gold',
+                    vipExpiry: '永久有效',
+                    inviteCode: 'ADMIN' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                    registeredAt: new Date().toISOString(),
+                    referrer: null
+                };
+                
+                // 创建普通用户
+                const user1 = {
+                    id: utils.generateId(),
+                    username: 'user1',
+                    password: 'user123',
+                    role: 'user',
+                    balance: 500,
+                    withdrawable: 300,
+                    points: 2500,
+                    vipLevel: 'silver',
+                    vipExpiry: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+                    inviteCode: 'USER' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                    registeredAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+                    referrer: adminUser.id
+                };
+                
+                const user2 = {
+                    id: utils.generateId(),
+                    username: 'user2',
+                    password: 'user123',
+                    role: 'user',
+                    balance: 200,
+                    withdrawable: 100,
+                    points: 800,
+                    vipLevel: 'normal',
+                    vipExpiry: '永久有效',
+                    inviteCode: 'USER' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                    registeredAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    referrer: user1.id
+                };
+                
+                appData.users = [adminUser, user1, user2];
+                
+                // 创建任务
+                const tasks = [
+                    {
+                        id: utils.generateId(),
+                        title: '网站前端页面开发',
+                        type: 'programming',
+                        difficulty: 'medium',
+                        reward: 500,
+                        deadline: 7,
+                        tags: '网站,前端,HTML,CSS,JavaScript',
+                        description: '需要开发一个响应式网站的前端页面，包含首页、列表页、详情页和联系页。要求使用HTML5、CSS3和原生JavaScript，不使用框架。需要兼容主流浏览器，包括IE11+。',
+                        publisher: adminUser.id,
+                        status: 'open',
+                        applicants: [user1.id, user2.id],
+                        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: null,
+                        assignee: null
+                    },
+                    {
+                        id: utils.generateId(),
+                        title: '公司LOGO设计',
+                        type: 'design',
+                        difficulty: 'medium',
+                        reward: 300,
+                        deadline: 5,
+                        tags: '设计,LOGO,品牌',
+                        description: '为新成立的科技公司设计LOGO，公司名称为"智联科技"，主要业务是人工智能和物联网解决方案。要求设计简洁现代，体现科技感和连接性。需要提供3个以上方案供选择，并最终提供矢量文件。',
+                        publisher: user1.id,
+                        status: 'open',
+                        applicants: [user2.id],
+                        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: null,
+                        assignee: null
+                    },
+                    {
+                        id: utils.generateId(),
+                        title: '产品说明书撰写',
+                        type: 'writing',
+                        difficulty: 'easy',
+                        reward: 100,
+                        deadline: 3,
+                        tags: '写作,文案,产品说明',
+                        description: '为一款智能手环撰写产品说明书，内容包括产品介绍、功能说明、使用方法、注意事项等。要求语言简洁明了，通俗易懂，适合大众阅读。字数在1000字左右。',
+                        publisher: user2.id,
+                        status: 'open',
+                        applicants: [],
+                        createdAt: new Date().toISOString(),
+                        completedAt: null,
+                        assignee: null
+                    },
+                    {
+                        id: utils.generateId(),
+                        title: '市场调研数据分析',
+                        type: 'research',
+                        difficulty: 'hard',
+                        reward: 800,
+                        deadline: 10,
+                        tags: '调研,分析,数据',
+                        description: '对收集到的市场调研数据进行分析，包括用户 demographics分析、需求分析、竞品分析等。需要提供详细的分析报告和可视化图表，并给出市场策略建议。',
+                        publisher: adminUser.id,
+                        status: 'in_progress',
+                        applicants: [user1.id],
+                        createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: null,
+                        assignee: user1.id
+                    },
+                    {
+                        id: utils.generateId(),
+                        title: '客户信息收集整理',
+                        type: 'data',
+                        difficulty: 'easy',
+                        reward: 150,
+                        deadline: 4,
+                        tags: '数据,收集,整理',
+                        description: '根据提供的线索收集特定行业的客户信息，包括公司名称、联系人、职位、电话、邮箱等，并整理成Excel表格。需要收集至少200条有效信息。',
+                        publisher: user1.id,
+                        status: 'completed',
+                        applicants: [user2.id],
+                        createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+                        completedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        assignee: user2.id
+                    }
+                ];
+                
+                appData.tasks = tasks;
+                
+                // 创建交易记录
+                const transactions = [
+                    {
+                        id: utils.generateId(),
+                        userId: user1.id,
+                        type: 'recharge',
+                        amount: 500,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                        description: '账户充值'
+                    },
+                    {
+                        id: utils.generateId(),
+                        userId: user1.id,
+                        type: 'publish_task',
+                        amount: -300,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                        description: '发布任务：公司LOGO设计'
+                    },
+                    {
+                        id: utils.generateId(),
+                        userId: user2.id,
+                        type: 'complete_task',
+                        amount: 150,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        description: '完成任务：客户信息收集整理'
+                    },
+                    {
+                        id: utils.generateId(),
+                        userId: user2.id,
+                        type: 'withdraw',
+                        amount: -100,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                        description: '提现到支付宝'
+                    },
+                    {
+                        id: utils.generateId(),
+                        userId: adminUser.id,
+                        type: 'publish_task',
+                        amount: -500,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                        description: '发布任务：网站前端页面开发'
+                    }
+                ];
+                
+                appData.transactions = transactions;
+                
+                // 创建邀请记录
+                const invites = [
+                    {
+                        id: utils.generateId(),
+                        inviterId: adminUser.id,
+                        inviteeId: user1.id,
+                        status: 'completed',
+                        reward: 50,
+                        createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: utils.generateId(),
+                        inviterId: user1.id,
+                        inviteeId: user2.id,
+                        status: 'completed',
+                        reward: 30,
+                        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                
+                appData.invites = invites;
+                
+                // 保存数据
+                dataManager.saveData();
+            },
+            
+            // 保存数据到本地存储
+            saveData: () => {
+                localStorage.setItem('taskPlatformUsers', JSON.stringify(appData.users));
+                localStorage.setItem('taskPlatformTasks', JSON.stringify(appData.tasks));
+                localStorage.setItem('taskPlatformTransactions', JSON.stringify(appData.transactions));
+                localStorage.setItem('taskPlatformInvites', JSON.stringify(appData.invites));
+                
+                if (appData.currentUser) {
+                    localStorage.setItem('taskPlatformCurrentUser', JSON.stringify(appData.currentUser));
+                } else {
+                    localStorage.removeItem('taskPlatformCurrentUser');
+                }
+            },
+            
+            // 获取用户
+            getUser: (id) => {
+                return appData.users.find(user => user.id === id);
+            },
+            
+            // 根据用户名获取用户
+            getUserByUsername: (username) => {
+                return appData.users.find(user => user.username === username);
+            },
+            
+            // 获取任务
+            getTask: (id) => {
+                return appData.tasks.find(task => task.id === id);
+            },
+            
+            // 更新用户
+            updateUser: (user) => {
+                const index = appData.users.findIndex(u => u.id === user.id);
+                if (index !== -1) {
+                    appData.users[index] = user;
+                    if (appData.currentUser && appData.currentUser.id === user.id) {
+                        appData.currentUser = user;
+                    }
+                    dataManager.saveData();
+                    return true;
+                }
+                return false;
+            },
+            
+            // 更新任务
+            updateTask: (task) => {
+                const index = appData.tasks.findIndex(t => t.id === task.id);
+                if (index !== -1) {
+                    appData.tasks[index] = task;
+                    dataManager.saveData();
+                    return true;
+                }
+                return false;
+            },
+            
+            // 添加交易记录
+            addTransaction: (transaction) => {
+                appData.transactions.unshift(transaction);
+                dataManager.saveData();
+                return transaction;
+            },
+            
+            // 添加任务
+            addTask: (task) => {
+                appData.tasks.unshift(task);
+                dataManager.saveData();
+                return task;
+            },
+            
+            // 添加用户
+            addUser: (user) => {
+                appData.users.push(user);
+                dataManager.saveData();
+                return user;
+            },
+            
+            // 过滤并排序任务
+            getFilteredAndSortedTasks: (filter = appData.currentFilter, sort = appData.currentSort) => {
+                let filteredTasks = [...appData.tasks];
+                
+                // 过滤
+                if (filter !== 'all') {
+                    filteredTasks = filteredTasks.filter(task => task.type === filter && task.status === 'open');
+                } else {
+                    filteredTasks = filteredTasks.filter(task => task.status === 'open');
+                }
+                
+                // 排序
+                switch (sort) {
+                    case 'latest':
+                        filteredTasks.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                        break;
+                    case 'highestReward':
+                        filteredTasks.sort((a, b) => b.reward - a.reward);
+                        break;
+                    case 'closestDeadline':
+                        filteredTasks.sort((a, b) => a.deadline - b.deadline);
+                        break;
+                }
+                
+                return filteredTasks;
+            },
+            
+            // 获取分页任务
+            getPagedTasks: (page = appData.currentPage, perPage = appData.tasksPerPage) => {
+                const filteredTasks = dataManager.getFilteredAndSortedTasks();
+                const startIndex = (page - 1) * perPage;
+                return filteredTasks.slice(startIndex, startIndex + perPage);
+            },
+            
+            // 获取用户的交易记录
+            getUserTransactions: (userId, filter = 'all') => {
+                let transactions = appData.transactions.filter(t => t.userId === userId);
+                
+                if (filter !== 'all') {
+                    transactions = transactions.filter(t => t.type === filter);
+                }
+                
+                return transactions;
+            },
+            
+            // 获取用户的邀请记录
+            getUserInvites: (userId) => {
+                return appData.invites.filter(invite => invite.inviterId === userId);
+            },
+            
+            // 初始化数据（重置）
+            resetData: () => {
+                localStorage.removeItem('taskPlatformUsers');
+                localStorage.removeItem('taskPlatformTasks');
+                localStorage.removeItem('taskPlatformTransactions');
+                localStorage.removeItem('taskPlatformInvites');
+                localStorage.removeItem('taskPlatformCurrentUser');
+                
+                appData.currentUser = null;
+                appData.users = [];
+                appData.tasks = [];
+                appData.transactions = [];
+                appData.invites = [];
+                
+                dataManager.initDemoData();
+                utils.showNotification('数据已重置为初始状态', 'success');
+                renderManager.renderAll();
+            }
+        };
+        
+        // 渲染管理
+        const renderManager = {
+            // 渲染所有内容
+            renderAll: () => {
+                renderManager.renderUserMenu();
+                renderManager.renderTasks();
+                renderManager.renderFinance();
+                renderManager.renderPromote();
+                renderManager.renderVip();
+                renderManager.renderAgent();
+                renderManager.renderAdmin();
+                renderManager.updateNavVisibility();
+            },
+            
+            // 渲染用户菜单
+            renderUserMenu: () => {
+                if (appData.currentUser) {
+                    elements.userMenu.usernameDisplay.textContent = appData.currentUser.username;
+                    elements.userMenu.dropdown.classList.remove('show');
+                } else {
+                    elements.userMenu.usernameDisplay.textContent = '登录/注册';
+                    elements.userMenu.dropdown.classList.add('hidden');
+                }
+            },
+            
+            // 渲染任务列表
+            renderTasks: () => {
+                const tasksContainer = elements.tasks.container;
+                const tasks = dataManager.getPagedTasks();
+                
+                tasksContainer.innerHTML = '';
+                
+                if (tasks.length === 0) {
+                    tasksContainer.innerHTML = `
+                        <div class="text-center py-10 text-gray-500">
+                            暂无符合条件的任务
+                        </div>
+                    `;
+                    return;
+                }
+                
+                tasks.forEach(task => {
+                    const publisher = dataManager.getUser(task.publisher);
+                    const taskCard = document.createElement('div');
+                    taskCard.className = 'task-card';
+                    taskCard.dataset.id = task.id;
+                    
+                    // 格式化任务类型显示文本
+                    const typeTextMap = {
+                        programming: '编程开发',
+                        design: '设计创意',
+                        writing: '文案写作',
+                        data: '数据收集',
+                        research: '调研分析'
+                    };
+                    
+                    taskCard.innerHTML = `
+                        <div class="task-header">
+                            <span class="task-type ${task.type}">${typeTextMap[task.type] || task.type}</span>
+                            <span class="task-reward">¥${task.reward}</span>
+                        </div>
+                        <div class="task-title">${task.title}</div>
+                        <p class="text-sm text-gray-600 mb-3 line-clamp-2">${task.description}</p>
+                        <div class="task-meta">
+                            <div class="task-meta-item">
+                                <i class="fa fa-clock-o"></i>
+                                <span>剩余${task.deadline}天</span>
+                            </div>
+                            <div class="task-meta-item">
+                                <i class="fa fa-user"></i>
+                                <span>${publisher ? publisher.username : '未知用户'}</span>
+                            </div>
+                            <div class="task-meta-item">
+                                <i class="fa fa-tag"></i>
+                                <span>${task.tags.split(',').slice(0, 2).join(', ')}</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-sm text-gray-500">${utils.formatDate(task.createdAt)}</span>
+                            <button class="btn btn-primary view-task-detail" data-id="${task.id}">查看详情</button>
+                        </div>
+                    `;
+                    
+                    tasksContainer.appendChild(taskCard);
+                    
+                    // 添加查看详情事件
+                    taskCard.querySelector('.view-task-detail').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const taskId = e.currentTarget.dataset.id;
+                        renderManager.showTaskDetail(taskId);
+                    });
+                });
+                
+                // 检查是否有更多任务
+                const totalFiltered = dataManager.getFilteredAndSortedTasks().length;
+                const totalPages = Math.ceil(totalFiltered / appData.tasksPerPage);
+                
+                if (appData.currentPage >= totalPages) {
+                    elements.tasks.loadMoreBtn.disabled = true;
+                    elements.tasks.loadMoreBtn.textContent = '没有更多任务';
+                    elements.tasks.loadMoreBtn.classList.add('bg-gray-400');
+                }
+            }
+        }
+        // 等待DOM加载完成
+document.addEventListener('DOMContentLoaded', function() {
+    // 页面元素引用
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = {
+        tasks: document.getElementById('tasks-page'),
+        publish: document.getElementById('publish-page'),
+        finance: document.getElementById('finance-page'),
+        promote: document.getElementById('promote-page'),
+        vip: document.getElementById('vip-page'),
+        agent: document.getElementById('agent-page'),
+        admin: document.getElementById('admin-page')
+    };
+    
+    // 用户菜单元素
+    const userMenuBtn = document.getElementById('user-menu-btn');
+    const userMenuDropdown = document.getElementById('user-menu-dropdown');
+    const usernameDisplay = document.getElementById('username-display');
+    const userMenuItems = userMenuDropdown.querySelectorAll('.dropdown-item');
+    
+    // 移动端菜单元素
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileNavLinks = document.querySelectorAll('#mobile-nav-tasks, #mobile-nav-publish, #mobile-nav-finance, #mobile-nav-promote, #mobile-nav-vip, #mobile-nav-agent, #mobile-nav-admin');
+    
+    // 任务过滤和排序元素
+    const taskFilterBtns = document.querySelectorAll('.task-filter-btn');
+    const taskSortSelect = document.getElementById('task-sort');
+    const tasksContainer = document.getElementById('tasks-container');
+    const loadMoreTasksBtn = document.getElementById('load-more-tasks');
+    
+    // 发布任务表单元素
+    const publishTaskForm = document.getElementById('publish-task-form');
+    const formInputs = publishTaskForm.querySelectorAll('.form-input, .form-select, .form-textarea');
+    const errorElements = {
+        title: document.getElementById('error-title'),
+        type: document.getElementById('error-type'),
+        difficulty: document.getElementById('error-difficulty'),
+        reward: document.getElementById('error-reward'),
+        deadline: document.getElementById('error-deadline'),
+        description: document.getElementById('error-description')
+    };
+    
+    // 登录注册模态框元素
+    const authModal = document.getElementById('auth-modal');
+    const authTabs = document.querySelectorAll('.auth-tab');
+    const authForms = document.querySelectorAll('.auth-form');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const closeAuthModal = document.getElementById('close-auth-modal');
+    
+    // 数据存储
+    let currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+    let tasks = localStorage.getItem('tasks') ? JSON.parse(localStorage.getItem('tasks')) : [];
+    let currentFilter = 'all';
+    let currentSort = 'latest';
+    let tasksLoaded = 6; // 初始加载任务数量
+    
+    // 初始化页面
+    init();
+    
+    // 初始化函数
+    function init() {
+        // 生成初始任务数据（如果没有）
+        if (tasks.length === 0) {
+            generateSampleTasks();
+            saveTasks();
+        }
+        
+        // 渲染任务列表
+        renderTasks();
+        
+        // 更新用户状态
+        updateUserStatus();
+        
+        // 显示默认页面
+        showPage('tasks');
+    }
+    
+    // 页面切换功能
+    function showPage(pageName) {
+        // 隐藏所有页面
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.add('hidden');
+        });
+        
+        // 显示目标页面
+        if (pages[pageName]) {
+            pages[pageName].classList.remove('hidden');
+        }
+        
+        // 更新导航激活状态
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.id === `nav-${pageName}`) {
+                link.classList.add('active');
+            }
+        });
+        
+        // 更新移动端导航激活状态
+        mobileNavLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.id === `mobile-nav-${pageName}`) {
+                link.classList.add('active');
+            }
+        });
+        
+        // 关闭移动端菜单
+        mobileMenu.classList.add('hidden');
+    }
+    
+    // 用户菜单切换
+    function toggleUserMenu() {
+        userMenuDropdown.classList.toggle('hidden');
+    }
+    
+    // 更新用户状态显示
+    function updateUserStatus() {
+        if (currentUser) {
+            usernameDisplay.textContent = currentUser.username;
+            // 显示用户菜单中的相关选项
+            document.getElementById('user-menu-logout').classList.remove('hidden');
+        } else {
+            usernameDisplay.textContent = '登录/注册';
+            // 隐藏需要登录的选项
+            document.getElementById('user-menu-logout').classList.add('hidden');
+        }
+    }
+    
+    // 移动端菜单切换
+    function toggleMobileMenu() {
+        mobileMenu.classList.toggle('hidden');
+    }
+    
+    // 生成示例任务数据
+    function generateSampleTasks() {
+        const taskTypes = ['programming', 'design', 'writing', 'data', 'research'];
+        const taskTitles = [
+            '开发一个简单的计算器网页应用',
+            '设计公司logo和品牌标识',
+            '撰写产品推广文案',
+            '收集并整理市场调研数据',
+            '竞争对手分析报告',
+            '开发响应式网站前端界面',
+            '制作产品宣传册设计',
+            '撰写技术博客文章',
+            '用户行为数据分析',
+            '行业趋势研究报告'
+        ];
+        
+        for (let i = 0; i < 15; i++) {
+            const type = taskTypes[Math.floor(Math.random() * taskTypes.length)];
+            const title = taskTitles[Math.floor(Math.random() * taskTitles.length)];
+            
+            tasks.push({
+                id: Date.now() + i,
+                title: `${title} #${i + 1}`,
+                type: type,
+                difficulty: ['easy', 'medium', 'hard'][Math.floor(Math.random() * 3)],
+                reward: Math.floor(Math.random() * 950) + 50, // 50-1000元
+                deadline: Math.floor(Math.random() * 30) + 1, // 1-30天
+                description: '这是一个详细的任务描述，包含任务的具体要求、预期成果和其他相关信息。完成后将按照约定支付报酬。',
+                publisher: '系统管理员',
+                publishTime: new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000).toISOString(),
+                applicants: Math.floor(Math.random() * 10),
+                status: 'open'
+            });
+        }
+    }
+    
+    // 保存任务数据到本地存储
+    function saveTasks() {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+    
+    // 渲染任务列表
+    function renderTasks() {
+        // 清空任务容器
+        tasksContainer.innerHTML = '';
+        
+        // 过滤和排序任务
+        let filteredTasks = [...tasks];
+        
+        // 过滤
+        if (currentFilter !== 'all') {
+            filteredTasks = filteredTasks.filter(task => task.type === currentFilter);
+        }
+        
+        // 排序
+        switch (currentSort) {
+            case 'latest':
+                filteredTasks.sort((a, b) => new Date(b.publishTime) - new Date(a.publishTime));
+                break;
+            case 'highestReward':
+                filteredTasks.sort((a, b) => b.reward - a.reward);
+                break;
+            case 'closestDeadline':
+                filteredTasks.sort((a, b) => a.deadline - b.deadline);
+                break;
+        }
+        
+        // 限制显示数量
+        const tasksToShow = filteredTasks.slice(0, tasksLoaded);
+        
+        // 生成任务卡片
+        tasksToShow.forEach(task => {
+            const taskCard = document.createElement('div');
+            taskCard.className = 'task-card';
+            taskCard.dataset.id = task.id;
+            
+            // 格式化发布时间
+            const publishDate = new Date(task.publishTime);
+            const formattedDate = `${publishDate.getMonth() + 1}月${publishDate.getDate()}日`;
+            
+            taskCard.innerHTML = `
+                <div class="task-header">
+                    <span class="task-type ${task.type}">${getTaskTypeName(task.type)}</span>
+                    <span class="task-reward">¥${task.reward}</span>
+                </div>
+                <div class="task-title">${task.title}</div>
+                <p class="text-sm text-gray-600 mb-3 line-clamp-2">${task.description}</p>
+                <div class="task-meta">
+                    <div class="task-meta-item">
+                        <i class="fa fa-clock-o"></i>
+                        <span>${task.deadline}天内</span>
+                    </div>
+                    <div class="task-meta-item">
+                        <i class="fa fa-calendar"></i>
+                        <span>${formattedDate}发布</span>
+                    </div>
+                    <div class="task-meta-item">
+                        <i class="fa fa-user"></i>
+                        <span>${task.publisher}</span>
+                    </div>
+                    <div class="task-meta-item">
+                        <i class="fa fa-user-o"></i>
+                        <span>${task.applicants}人申请</span>
+                    </div>
+                    <div class="task-meta-item">
+                        <i class="fa fa-signal"></i>
+                        <span>${getDifficultyName(task.difficulty)}</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-gray-500 text-sm">剩余时间: ${task.deadline}天</span>
+                    <button class="btn btn-primary btn-sm apply-task-btn">申请任务</button>
+                </div>
+            `;
+            
+            tasksContainer.appendChild(taskCard);
+        });
+        
+        // 如果没有任务可显示
+        if (tasksToShow.length === 0) {
+            tasksContainer.innerHTML = '<div class="text-center py-10">没有找到符合条件的任务</div>';
+        }
+        
+        // 控制加载更多按钮显示
+        if (filteredTasks.length <= tasksLoaded) {
+            loadMoreTasksBtn.classList.add('hidden');
+        } else {
+            loadMoreTasksBtn.classList.remove('hidden');
+        }
+    }
+    
+    // 获取任务类型名称
+    function getTaskTypeName(type) {
+        const typeMap = {
+            programming: '编程开发',
+            design: '设计创意',
+            writing: '文案写作',
+            data: '数据收集',
+            research: '调研分析'
+        };
+        return typeMap[type] || type;
+    }
+    
+    // 获取难度名称
+    function getDifficultyName(difficulty) {
+        const difficultyMap = {
+            easy: '简单',
+            medium: '中等',
+            hard: '困难'
+        };
+        return difficultyMap[difficulty] || difficulty;
+    }
+    
+    // 过滤任务
+    function filterTasks(filter) {
+        currentFilter = filter;
+        tasksLoaded = 6; // 重置加载数量
+        
+        // 更新过滤按钮样式
+        taskFilterBtns.forEach(btn => {
+            if (btn.dataset.filter === filter) {
+                btn.classList.remove('bg-gray-100', 'text-gray-700');
+                btn.classList.add('bg-primary', 'text-white');
+            } else {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            }
+        });
+        
+        renderTasks();
+    }
+    
+    // 排序任务
+    function sortTasks(sortType) {
+        currentSort = sortType;
+        renderTasks();
+    }
+    
+    // 加载更多任务
+    function loadMoreTasks() {
+        tasksLoaded += 6;
+        renderTasks();
+    }
+    
+    // 验证发布任务表单
+    function validatePublishForm() {
+        let isValid = true;
+        const title = document.getElementById('task-title').value.trim();
+        const type = document.getElementById('task-type').value;
+        const difficulty = document.getElementById('task-difficulty').value;
+        const reward = document.getElementById('task-reward').value;
+        const deadline = document.getElementById('task-deadline').value;
+        const description = document.getElementById('task-description').value.trim();
+        
+        // 清除之前的错误信息
+        Object.values(errorElements).forEach(el => {
+            if (el) el.textContent = '';
+        });
+        
+        // 验证标题
+        if (!title) {
+            if (errorElements.title) errorElements.title.textContent = '请输入任务标题';
+            isValid = false;
+        } else if (title.length < 5) {
+            if (errorElements.title) errorElements.title.textContent = '标题至少5个字符';
+            isValid = false;
+        }
+        
+        // 验证类型
+        if (!type) {
+            if (errorElements.type) errorElements.type.textContent = '请选择任务类型';
+            isValid = false;
+        }
+        
+        // 验证难度
+        if (!difficulty) {
+            if (errorElements.difficulty) errorElements.difficulty.textContent = '请选择任务难度';
+            isValid = false;
+        }
+        
+        // 验证报酬
+        if (!reward || reward < 10) {
+            if (errorElements.reward) errorElements.reward.textContent = '报酬不能低于10元';
+            isValid = false;
+        }
+        
+        // 验证截止时间
+        if (!deadline || deadline < 1 || deadline > 30) {
+            if (errorElements.deadline) errorElements.deadline.textContent = '请输入1-30天的截止时间';
+            isValid = false;
+        }
+        
+        // 验证描述
+        if (!description) {
+            if (errorElements.description) errorElements.description.textContent = '请输入任务描述';
+            isValid = false;
+        } else if (description.length < 20) {
+            if (errorElements.description) errorElements.description.textContent = '描述至少20个字符';
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    // 提交发布任务表单
+    function submitPublishForm(e) {
+        e.preventDefault();
+        
+        if (!currentUser) {
+            // 未登录，显示登录模态框
+            showAuthModal('login');
+            return;
+        }
+        
+        if (validatePublishForm()) {
+            const newTask = {
+                id: Date.now(),
+                title: document.getElementById('task-title').value.trim(),
+                type: document.getElementById('task-type').value,
+                difficulty: document.getElementById('task-difficulty').value,
+                reward: parseInt(document.getElementById('task-reward').value),
+                deadline: parseInt(document.getElementById('task-deadline').value),
+                description: document.getElementById('task-description').value.trim(),
+                publisher: currentUser.username,
+                publishTime: new Date().toISOString(),
+                applicants: 0,
+                status: 'open'
+            };
+            
+            // 添加新任务
+            tasks.unshift(newTask);
+            saveTasks();
+            
+            // 重置表单
+            publishTaskForm.reset();
+            
+            // 切换到任务大厅页面
+            showPage('tasks');
+            
+            // 重新渲染任务列表
+            renderTasks();
+            
+            // 显示成功提示（可以添加一个提示组件）
+            alert('任务发布成功！');
+        }
+    }
+    
+    // 显示登录注册模态框
+    function showAuthModal(formType = 'login') {
+        if (authModal) {
+            authModal.classList.add('show');
+            switchAuthForm(formType);
+        }
+    }
+    
+    // 隐藏登录注册模态框
+    function hideAuthModal() {
+        if (authModal) {
+            authModal.classList.remove('show');
+        }
+    }
+    
+    // 切换登录/注册表单
+    function switchAuthForm(formType) {
+        authTabs.forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.dataset.form === formType) {
+                tab.classList.add('active');
+            }
+        });
+        
+        authForms.forEach(form => {
+            form.classList.remove('active');
+            if (form.id === `${formType}-form`) {
+                form.classList.add('active');
+            }
+        });
+    }
+    
+    // 登录功能
+    function login(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+        const loginError = document.getElementById('login-error');
+        
+        // 简单验证（实际应用中应与后端交互）
+        if (!username || !password) {
+            if (loginError) loginError.textContent = '请输入用户名和密码';
+            return;
+        }
+        
+        // 模拟登录成功
+        currentUser = {
+            username: username,
+            role: 'user' // 默认普通用户
+        };
+        
+        // 保存用户信息
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        
+        // 更新界面
+        updateUserStatus();
+        hideAuthModal();
+        
+        // 重置表单
+        loginForm.reset();
+    }
+    
+    // 注册功能
+    function register(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('register-username').value.trim();
+        const password = document.getElementById('register-password').value;
+        const confirmPassword = document.getElementById('register-confirm').value;
+        const registerError = document.getElementById('register-error');
+        
+        // 简单验证
+        if (!username || !password || !confirmPassword) {
+            if (registerError) registerError.textContent = '请填写所有字段';
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            if (registerError) registerError.textContent = '两次密码不一致';
+            return;
+        }
+        
+        if (username.length < 3 || password.length < 6) {
+            if (registerError) registerError.textContent = '用户名至少3个字符，密码至少6个字符';
+            return;
+        }
+        
+        // 模拟注册成功
+        currentUser = {
+            username: username,
+            role: 'user'
+        };
+        
+        // 保存用户信息
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        
+        // 更新界面
+        updateUserStatus();
+        hideAuthModal();
+        
+        // 重置表单
+        registerForm.reset();
+        
+        // 显示欢迎信息
+        alert(`欢迎新用户 ${username}！注册成功！`);
+    }
+    
+    // 退出登录
+    function logout() {
+        if (confirm('确定要退出登录吗？')) {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserStatus();
+            userMenuDropdown.classList.add('hidden');
+        }
+    }
+    
+    // 初始化数据
+    function initData() {
+        if (confirm('确定要初始化所有数据吗？这将清除所有任务和用户信息。')) {
+            // 清除任务数据
+            tasks = [];
+            generateSampleTasks();
+            saveTasks();
+            
+            // 清除用户数据
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            
+            // 更新界面
+            updateUserStatus();
+            userMenuDropdown.classList.add('hidden');
+            renderTasks();
+            
+            alert('数据已初始化！');
+        }
+    }
+    
+    // 申请任务
+    function applyForTask(taskId) {
+        if (!currentUser) {
+            showAuthModal('login');
+            return;
+        }
+        
+        const task = tasks.find(t => t.id == taskId);
+        if (task) {
+            task.applicants++;
+            saveTasks();
+            renderTasks();
+            alert('任务申请成功！');
+        }
+    }
+    
+    // 事件监听 - 导航链接
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const pageName = this.id.replace('nav-', '');
+            showPage(pageName);
+        });
+    });
+    
+    // 事件监听 - 移动端导航链接
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const pageName = this.id.replace('mobile-nav-', '');
+            showPage(pageName);
+        });
+    });
+    
+    // 事件监听 - 用户菜单按钮
+    userMenuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (!currentUser) {
+            // 未登录，显示登录模态框
+            showAuthModal('login');
+        } else {
+            // 已登录，显示下拉菜单
+            toggleUserMenu();
+        }
+    });
+    
+    // 事件监听 - 用户菜单项目
+    userMenuItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userMenuDropdown.classList.add('hidden');
+            
+            switch (this.id) {
+                case 'user-menu-logout':
+                    logout();
+                    break;
+                case 'user-menu-reset':
+                    initData();
+                    break;
+                case 'user-menu-profile':
+                    alert('个人资料功能待开发');
+                    break;
+                case 'user-menu-finance':
+                    showPage('finance');
+                    break;
+                case 'user-menu-tasks':
+                    alert('我的任务功能待开发');
+                    break;
+                case 'user-menu-vip':
+                    showPage('vip');
+                    break;
+            }
+        });
+    });
+    
+    // 事件监听 - 点击页面其他地方关闭下拉菜单
+    document.addEventListener('click', function() {
+        userMenuDropdown.classList.add('hidden');
+    });
+    
+    // 事件监听 - 移动端菜单按钮
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileMenuClose.addEventListener('click', toggleMobileMenu);
+    
+    // 事件监听 - 任务过滤按钮
+    taskFilterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterTasks(this.dataset.filter);
+        });
+    });
+    
+    // 事件监听 - 任务排序选择
+    taskSortSelect.addEventListener('change', function() {
+        sortTasks(this.value);
+    });
+    
+    // 事件监听 - 加载更多任务
+    loadMoreTasksBtn.addEventListener('click', loadMoreTasks);
+    
+    // 事件监听 - 发布任务表单提交
+    if (publishTaskForm) {
+        publishTaskForm.addEventListener('submit', submitPublishForm);
+    }
+    
+    // 事件监听 - 表单输入验证
+    formInputs.forEach(input => {
+        input.addEventListener('blur', validatePublishForm);
+    });
+    
+    // 事件监听 - 登录注册标签切换
+    authTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            switchAuthForm(this.dataset.form);
+        });
+    });
+    
+    // 事件监听 - 登录表单提交
+    if (loginForm) {
+        loginForm.addEventListener('submit', login);
+    }
+    
+    // 事件监听 - 注册表单提交
+    if (registerForm) {
+        registerForm.addEventListener('submit', register);
+    }
+    
+    // 事件监听 - 关闭登录注册模态框
+    if (closeAuthModal) {
+        closeAuthModal.addEventListener('click', hideAuthModal);
+    }
+    
+    // 事件监听 - 点击模态框外部关闭
+    if (authModal) {
+        authModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAuthModal();
+            }
+        });
+    }
+    
+    // 事件监听 - 任务卡片申请按钮
+    tasksContainer.addEventListener('click', function(e) {
+        if (e.target.classList.contains('apply-task-btn') || e.target.closest('.apply-task-btn')) {
+            const taskCard = e.target.closest('.task-card');
+            if (taskCard) {
+                applyForTask(taskCard.dataset.id);
+            }
+        }
+    });
+    
+    // 客服系统功能
+    const chatbotToggle = document.querySelector('.chatbot-toggle');
+    const chatbotWindow = document.querySelector('.chatbot-window');
+    const chatbotClose = document.querySelector('.chatbot-close');
+    const chatbotInput = document.querySelector('.chatbot-input input');
+    const chatbotSend = document.querySelector('.chatbot-send');
+    const chatbotMessages = document.querySelector('.chatbot-messages');
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    // 客服系统消息
+    const faqAnswers = {
+        '如何发布任务？': '登录后，点击顶部导航栏的"发布任务"，填写任务详情并提交即可。',
+        '任务报酬如何支付？': '任务发布时需要预先支付报酬，完成后系统会将报酬转给接任务的用户。',
+        '如何成为会员？': '点击"会员中心"，选择适合的会员套餐进行购买即可成为会员。',
+        '代理系统是什么？': '代理系统允许用户邀请他人加入平台，邀请成功后可获得一定比例的奖励。'
+    };
+    
+    // 客服系统 - 切换显示
+    if (chatbotToggle && chatbotWindow) {
+        chatbotToggle.addEventListener('click', function() {
+            chatbotWindow.classList.toggle('show');
+        });
+    }
+    
+    // 客服系统 - 关闭
+    if (chatbotClose && chatbotWindow) {
+        chatbotClose.addEventListener('click', function() {
+            chatbotWindow.classList.remove('show');
+        });
+    }
+    
+    // 客服系统 - 发送消息
+    function sendChatMessage(messageText, isUser = false) {
+        if (!messageText.trim()) return;
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'message-user' : 'message-bot'}`;
+        
+        messageDiv.innerHTML = `
+            <div class="message-content">
+                ${messageText}
+            </div>
+        `;
+        
+        if (chatbotMessages) {
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // 如果是用户消息，自动回复
+        if (isUser && chatbotInput) {
+            setTimeout(() => {
+                let reply = "抱歉，我不太明白你的意思。你可以尝试问一些关于平台使用的问题。";
+                
+                // 检查是否有匹配的FAQ
+                for (const [question, answer] of Object.entries(faqAnswers)) {
+                    if (messageText.includes(question.replace('？', '').replace('如何', ''))) {
+                        reply = answer;
+                        break;
+                    }
+                }
+                
+                sendChatMessage(reply, false);
+            }, 1000);
+        }
+    }
+    
+    // 客服系统 - 发送按钮点击
+    if (chatbotSend && chatbotInput) {
+        chatbotSend.addEventListener('click', function() {
+            const message = chatbotInput.value;
+            sendChatMessage(message, true);
+            chatbotInput.value = '';
+        });
+    }
+    
+    // 客服系统 - 回车键发送
+    if (chatbotInput) {
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const message = chatbotInput.value;
+                sendChatMessage(message, true);
+                chatbotInput.value = '';
+            }
+        });
+    }
+    
+    // 客服系统 - FAQ问题点击
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+            const questionText = this.textContent;
+            sendChatMessage(questionText, true);
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>
